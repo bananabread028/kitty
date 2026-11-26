@@ -1473,3 +1473,80 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+/* =================================
+   CLICKABILITY FIX
+================================= */
+
+.room {
+  position: relative;
+  isolation: isolate;
+  touch-action: manipulation;
+}
+
+.room button,
+.room [data-message],
+.room .window-decoration,
+.room .cat-container {
+  pointer-events: auto !important;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+/* Make sure decorations receive taps */
+.room .wall-picture,
+.room .clock,
+.room .book,
+.room .basket,
+.room .jar,
+.room .box-decoration,
+.room .tea-cup,
+.room .flower-vase,
+.room .floor-lamp,
+.room .toy {
+  position: absolute;
+}
+
+/* Prevent decorative overlays from blocking clicks */
+.wall-pattern,
+.window-frame,
+.particle,
+.cat-shadow,
+.floorboards,
+.couch-seam {
+  pointer-events: none !important;
+}
+
+/* Keep the interactive window accessible */
+.window-decoration {
+  z-index: 16 !important;
+}
+
+.curtain {
+  pointer-events: none;
+}
+
+.bookcase {
+  z-index: 17;
+}
+
+.wall-picture,
+.clock,
+.floating-shelf,
+.floor-lamp,
+.side-table {
+  pointer-events: auto;
+}
+
+.toy {
+  z-index: 25 !important;
+}
+
+.cat-container {
+  z-index: 26 !important;
+}
+
+.message-panel {
+  position: relative;
+  z-index: 30;
+}
