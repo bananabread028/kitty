@@ -1,140 +1,148 @@
-const roomPage = document.getElementById("roomPage");
-const letterPage = document.getElementById("letterPage");
+document.addEventListener("DOMContentLoaded", () => {
 
-const room = document.querySelector(".room");
-const messageText = document.getElementById("messageText");
-const messagePanel = document.getElementById("messagePanel");
+  const room = document.querySelector(".room");
+  const roomPage = document.getElementById("roomPage");
+  const letterPage = document.getElementById("letterPage");
 
-function showMessage(message) {
-  messageText.textContent = message;
-  messagePanel.classList.remove("message-pop");
-  void messagePanel.offsetWidth;
-  messagePanel.classList.add("message-pop");
-}
+  const message = document.getElementById("messageText");
+  const panel = document.getElementById("messagePanel");
 
-/* PAGE NAVIGATION */
-
-document.getElementById("openLetter").addEventListener("click", () => {
-  roomPage.classList.remove("active");
-  letterPage.classList.add("active");
-  window.scrollTo(0, 0);
-});
-
-document.getElementById("backToRoom").addEventListener("click", () => {
-  letterPage.classList.remove("active");
-  roomPage.classList.add("active");
-  window.scrollTo(0, 0);
-});
-
-/* CLOSE MESSAGE */
-
-document.getElementById("closeMessage").addEventListener("click", () => {
-  showMessage("A cozy little room with a very happy kitten. ♡");
-});
-
-/* ALL ROOM INTERACTIONS */
-
-room.addEventListener("click", function(event) {
-
-  const target = event.target;
-
-  // Find the nearest interactive decoration
-  const decoration = target.closest("[data-message]");
-
-  if (decoration && room.contains(decoration)) {
-    event.stopPropagation();
-    showMessage(decoration.dataset.message);
-
-    if (decoration.classList.contains("toy")) {
-      decoration.classList.remove("toy-bounce");
-      void decoration.offsetWidth;
-      decoration.classList.add("toy-bounce");
-    }
-
-    return;
+  function say(text) {
+    message.textContent = text;
+    panel.classList.remove("message-pop");
+    void panel.offsetWidth;
+    panel.classList.add("message-pop");
   }
 
-  // Window: day and night
-  if (target.closest(".window-decoration")) {
+  // LETTER NAVIGATION
+
+  document.getElementById("openLetter").onclick = () => {
+    roomPage.classList.remove("active");
+    letterPage.classList.add("active");
+    window.scrollTo(0, 0);
+  };
+
+  document.getElementById("backToRoom").onclick = () => {
+    letterPage.classList.remove("active");
+    roomPage.classList.add("active");
+    window.scrollTo(0, 0);
+  };
+
+  // CLOSE MESSAGE
+
+  document.getElementById("closeMessage").onclick = () => {
+    say("A cozy little room with a very happy kitten. ♡");
+  };
+
+  // DECORATIONS
+
+  document.querySelectorAll(
+    "[data-message]:not(#lamp)"
+  ).forEach(element => {
+
+    element.addEventListener("click", () => {
+
+      say(element.dataset.message);
+
+      if (element.classList.contains("toy")) {
+        element.classList.remove("toy-bounce");
+        void element.offsetWidth;
+        element.classList.add("toy-bounce");
+      }
+
+    });
+
+  });
+
+  // WINDOW
+
+  const windowElement =
+    document.querySelector(".window-decoration");
+
+  windowElement.addEventListener("click", () => {
+
     room.classList.toggle("night");
 
-    showMessage(
+    say(
       room.classList.contains("night")
-        ? "The evening sky is here. Goodnight, little world. 🌙"
-        : "The sunshine is back! What a lovely day. ☀"
+        ? "Goodnight, little world. The stars are out! ✨"
+        : "The sunshine is back! ☀"
     );
 
-    return;
-  }
+  });
 
-  // Lamp
-  if (target.closest("#lamp")) {
+  // LAMP
+
+  const lamp = document.getElementById("lamp");
+
+  lamp.addEventListener("click", () => {
+
     room.classList.toggle("lamp-on");
 
-    showMessage(
+    say(
       room.classList.contains("lamp-on")
-        ? "A warm little glow fills the room. ✨"
-        : "The lamp is resting for now."
+        ? "A lovely warm glow fills the room. ♡"
+        : "The little lamp is taking a rest."
     );
 
-    return;
-  }
+  });
 
-  // Cat
-  if (target.closest("#cat")) {
-    const messages = [
-      "Prrrr... hello there! ♡",
-      "The kitten wants to play!",
-      "A little peach-colored bundle of happiness.",
-      "Someone is having a wonderful day!",
-      "The kitten sends you a tiny bit of happiness."
-    ];
+  // KITTEN
 
-    const message = messages[
-      Math.floor(Math.random() * messages.length)
-    ];
+  const cat = document.getElementById("cat");
 
-    showMessage(message);
+  const catMessages = [
+    "Prrrr... hello there! ♡",
+    "The kitten wants to play!",
+    "Someone is having a lovely day!",
+    "A tiny peach-colored bundle of happiness.",
+    "The kitten sends you a little happiness."
+  ];
 
-    const heart = document.createElement("div");
+  cat.addEventListener("click", () => {
+
+    say(
+      catMessages[
+        Math.floor(Math.random() * catMessages.length)
+      ]
+    );
+
+    const heart = document.createElement("span");
+
     heart.className = "floating-heart";
     heart.textContent = "♡";
 
-    const position = target.closest("#cat").getBoundingClientRect();
+    const rect = cat.getBoundingClientRect();
 
-    heart.style.left = position.left + "px";
-    heart.style.top = position.top + "px";
+    heart.style.left = rect.left + "px";
+    heart.style.top = rect.top + "px";
 
     document.body.appendChild(heart);
 
     setTimeout(() => heart.remove(), 1800);
 
-  }
+  });
 
-});
+  // SPARKLES
 
-/* SPARKLES */
+  setInterval(() => {
 
-function createSparkle() {
-  if (!roomPage.classList.contains("active")) return;
+    if (!roomPage.classList.contains("active")) return;
 
-  const sparkle = document.createElement("div");
+    const sparkle = document.createElement("span");
 
-  sparkle.className = "random-sparkle";
-  sparkle.textContent = Math.random() > 0.5 ? "✦" : "✧";
+    sparkle.className = "random-sparkle";
+    sparkle.textContent = Math.random() > 0.5 ? "✦" : "✧";
 
-  sparkle.style.left = Math.random() * 95 + "%";
-  sparkle.style.top = Math.random() * 90 + "%";
+    sparkle.style.left = Math.random() * 95 + "%";
+    sparkle.style.top = Math.random() * 90 + "%";
 
-  room.appendChild(sparkle);
+    room.appendChild(sparkle);
 
-  setTimeout(() => sparkle.remove(), 2500);
-}
+    setTimeout(() => sparkle.remove(), 2500);
 
-setInterval(createSparkle, 1200);
+  }, 1200);
 
-/* WELCOME */
+  say("Welcome! Explore every little corner. ♡");
 
-window.addEventListener("load", () => {
-  showMessage("Welcome! Explore every little corner. ♡");
 });
