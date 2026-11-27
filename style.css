@@ -1870,3 +1870,18 @@ button {
   position: relative;
   z-index: 30;
 }
+
+.time-controls button.selected {
+  background: #d9b49b;
+  border-color: #79543b;
+  box-shadow: 0 2px 5px #0002;
+}
+
+.room.night .time-controls button {
+  background: #d9d1e8;
+  color: #49405f;
+}
+
+.room.night .time-controls button.selected {
+  background: #a99bbf;
+}
