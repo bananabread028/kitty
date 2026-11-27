@@ -1546,6 +1546,326 @@ button {
   z-index: 26 !important;
 }
 
+
+/* =====================================
+   DAY AND NIGHT CONTROLS
+===================================== */
+
+.time-controls {
+  position: absolute;
+  z-index: 30;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 7px;
+}
+
+.time-controls button {
+  border: 2px solid #987052;
+  border-radius: 20px;
+  padding: 7px 12px;
+  background: #fff0d9;
+  color: #694c3c;
+  font-size: clamp(9px, 1.2vw, 13px);
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.time-controls button:hover {
+  transform: translateY(-3px);
+  background: #ffe0bd;
+}
+
+/* =====================================
+   FULL ROOM NIGHT EFFECT
+===================================== */
+
+.room {
+  transition: background .7s ease;
+}
+
+.room.night::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  background: rgba(20, 25, 53, .48);
+  transition: background .7s ease;
+}
+
+.room.night .wall {
+  background: #77738d;
+}
+
+.room.night .floor {
+  background: #67516a;
+}
+
+.room.night .floorboards {
+  opacity: .55;
+}
+
+.room.night .rug {
+  filter: brightness(.65);
+}
+
+.room.night .lamp-shade {
+  background: #ffe3a4;
+  box-shadow: 0 0 25px 12px #ffe3a455;
+}
+
+/* Extra lamp glow */
+
+.room.night.lamp-on::after {
+  content: "";
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+  inset: 10% 0 0;
+  background: radial-gradient(
+    ellipse at 40% 62%,
+    #ffe3a433 0%,
+    #ffe3a414 30%,
+    transparent 65%
+  );
+}
+
+/* =====================================
+   BETTER FURNITURE PLACEMENT
+===================================== */
+
+/* Move the clock away from the curtains */
+
+.clock {
+  top: 12%;
+  left: 27%;
+  width: 7%;
+}
+
+/* Align the wall pictures */
+
+.picture-one {
+  top: 12%;
+  left: 5%;
+}
+
+.picture-two {
+  top: 12%;
+  right: 5%;
+}
+
+.picture-three {
+  top: 34%;
+  left: 5%;
+}
+
+/* Move lamp beside the couch */
+
+.floor-lamp {
+  left: 39%;
+  bottom: 22%;
+  width: 7%;
+  height: 24%;
+}
+
+/* Make bookshelf look fuller */
+
+.bookcase {
+  right: 3%;
+  top: 35%;
+  width: 22%;
+  height: 43%;
+}
+
+.book {
+  border-radius: 2px;
+  transition: transform .2s;
+}
+
+.book:hover {
+  transform: translateY(-7px);
+}
+
+.shelf-top::after {
+  content: "✧";
+  color: #f5d69f;
+  font-size: 23px;
+  margin-right: 5px;
+}
+
+.shelf-middle::after {
+  content: "♡";
+  color: #e7a6a2;
+  font-size: 23px;
+  margin-right: 5px;
+}
+
+.shelf-bottom::after {
+  content: "✦";
+  color: #f3d69f;
+  font-size: 22px;
+  margin-right: 8px;
+}
+
+/* More bookshelf decorations */
+
+.bookcase::after {
+  content: "♡  ✧  ♡";
+  position: absolute;
+  top: -29px;
+  right: 4px;
+  color: #f6d7bd;
+  font-size: 17px;
+}
+
+/* =====================================
+   CAT WALKING ANIMATION
+===================================== */
+
+.cat-container {
+  z-index: 12;
+  left: 43%;
+  bottom: 13%;
+  transition:
+    left 2.5s ease-in-out,
+    bottom 2s ease-in-out;
+  will-change: left, bottom;
+}
+
+.cat-container.walking {
+  animation: catWalk .22s ease-in-out infinite alternate;
+}
+
+.cat-art {
+  transition: transform .3s;
+}
+
+.cat-container.facing-left .cat-art {
+  transform: scaleX(-1);
+}
+
+@keyframes catWalk {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -5px;
+  }
+}
+
+/* =====================================
+   FOOD AND WATER BOWLS
+===================================== */
+
+.cat-bowls {
+  position: absolute;
+  z-index: 13;
+  bottom: 7%;
+  right: 5%;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.pet-bowl {
+  position: relative;
+  width: clamp(48px, 7vw, 70px);
+  height: clamp(38px, 5vw, 48px);
+  border: 4px solid #79513e;
+  border-radius: 8px 8px 24px 24px;
+  box-shadow: 0 5px 0 #60402f;
+  cursor: pointer;
+  transition: transform .2s;
+}
+
+.pet-bowl:hover {
+  transform: translateY(-5px);
+}
+
+.food-bowl {
+  background: #e7a28e;
+}
+
+.water-bowl {
+  background: #9cbfce;
+}
+
+.bowl-content {
+  display: block;
+  font-size: clamp(16px, 2.5vw, 23px);
+  line-height: 1;
+}
+
+.bowl-label {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff0dc;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.room.night .bowl-label {
+  color: #e5d8ed;
+}
+
+.pet-bowl.empty {
+  opacity: .55;
+}
+
+.pet-bowl.empty .bowl-content {
+  filter: grayscale(1);
+}
+
+/* Small feedback animation */
+
+.pet-bowl.bowl-bounce {
+  animation: bowlBounce .35s ease;
+}
+
+@keyframes bowlBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+/* =====================================
+   MOBILE ADJUSTMENTS
+===================================== */
+
+@media (max-width: 600px) {
+  .room {
+    min-height: 360px;
+  }
+
+  .cat-container {
+    min-width: 65px;
+  }
+
+  .time-controls {
+    top: 6px;
+    right: 6px;
+  }
+
+  .time-controls button {
+    padding: 5px 8px;
+  }
+
+  .cat-bowls {
+    right: 3%;
+    bottom: 5%;
+    gap: 7px;
+  }
+
+  .floor-lamp {
+    left: 39%;
+  }
+}
+
 .message-panel {
   position: relative;
   z-index: 30;
