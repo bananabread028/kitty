@@ -1,22 +1,14 @@
-/* =================================
-   GENERAL DESIGN
-================================= */
+
+* {
+  box-sizing: border-box;
+}
 
 :root {
   --outline: #432519;
   --orange: #e99b70;
-  --orange-light: #f5b28d;
   --peach: #ffd7c0;
   --cream: #ffe9d5;
-  --pink: #df8999;
-  --wall: #e9c9a8;
-  --wood: #a97957;
   --dark: #352b31;
-  --green: #829779;
-}
-
-* {
-  box-sizing: border-box;
 }
 
 html {
@@ -33,6 +25,7 @@ body {
 
 button {
   font: inherit;
+  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -46,23 +39,21 @@ button {
 
 .page.active {
   display: flex;
-  animation: pageAppear .7s ease both;
+  animation: pageAppear .6s ease both;
 }
 
 @keyframes pageAppear {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
-/* =================================
-   HEADER
-================================= */
+/* HEADER */
 
 .heading {
   text-align: center;
@@ -91,18 +82,14 @@ button {
   font-size: 18px;
 }
 
-/* =================================
-   ROOM FRAME
-================================= */
+/* ROOM */
 
 .room-frame {
   width: min(100%, 1000px);
   padding: 9px;
   background: #78533d;
   border: 4px solid #c39b76;
-  box-shadow:
-    0 0 0 3px #543b31,
-    0 20px 60px #0008;
+  box-shadow: 0 0 0 3px #543b31, 0 20px 60px #0008;
 }
 
 .room {
@@ -111,14 +98,12 @@ button {
   aspect-ratio: 16 / 10;
   min-height: 400px;
   overflow: hidden;
-  background: var(--wall);
+  background: #e9c9a8;
   isolation: isolate;
   image-rendering: pixelated;
 }
 
-/* =================================
-   WALLPAPER
-================================= */
+/* WALL */
 
 .wall {
   position: absolute;
@@ -130,26 +115,11 @@ button {
   position: absolute;
   inset: 0;
   opacity: .4;
-  background-image:
-    radial-gradient(#b88770 2px, transparent 2px);
+  background-image: radial-gradient(#b88770 2px, transparent 2px);
   background-size: 42px 42px;
 }
 
-.wall-pattern::after {
-  content: "✧";
-  position: absolute;
-  inset: 0;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      transparent 0 80px,
-      #fff2d51a 80px 82px
-    );
-}
-
-/* =================================
-   WINDOW
-================================= */
+/* WINDOW */
 
 .window-decoration {
   position: absolute;
@@ -162,16 +132,14 @@ button {
   background: #8c644a;
   border: 4px solid #684632;
   box-shadow: 4px 5px #0002;
+  cursor: pointer;
 }
 
 .window-top {
   position: relative;
   height: 100%;
   overflow: hidden;
-  background: linear-gradient(
-    #9fc7d0,
-    #d5e0bc
-  );
+  background: linear-gradient(#9fc7d0, #d5e0bc);
 }
 
 .sun {
@@ -183,7 +151,6 @@ button {
   background: #ffe6a1;
   border-radius: 50%;
   box-shadow: 0 0 25px #ffe6a1aa;
-  transition: .5s;
 }
 
 .cloud {
@@ -191,9 +158,7 @@ button {
   width: 22%;
   height: 8%;
   background: #fff1dc;
-  box-shadow:
-    10px -7px #fff1dc,
-    20px 0 #fff1dc;
+  box-shadow: 10px -7px #fff1dc, 20px 0 #fff1dc;
   animation: cloudMove 18s linear infinite alternate;
 }
 
@@ -259,45 +224,7 @@ button {
   border: 4px solid #f3d5b2;
 }
 
-/* NIGHT MODE */
-
-.room.night .window-top {
-  background: linear-gradient(#343b5c, #687b8e);
-}
-
-.room.night .sun {
-  background: #f5e5bd;
-  box-shadow: 0 0 18px #f5e5bd;
-  width: 15%;
-}
-
-.room.night .sun::after {
-  content: "";
-  position: absolute;
-  background: #687b8e;
-  width: 100%;
-  height: 100%;
-  left: 9px;
-  top: -5px;
-  border-radius: 50%;
-}
-
-.room.night .distant-hills {
-  background: #566d68;
-}
-
-.room.night .distant-hills::before {
-  background: #6d8471;
-}
-
-.room.night .cloud {
-  background: #bbc1d1;
-  box-shadow: 10px -7px #bbc1d1, 20px 0 #bbc1d1;
-}
-
-/* =================================
-   CURTAINS
-================================= */
+/* CURTAINS */
 
 .curtain {
   position: absolute;
@@ -322,17 +249,7 @@ button {
   left: 60%;
 }
 
-.curtain::after {
-  content: "✧";
-  position: absolute;
-  bottom: 12%;
-  left: 30%;
-  color: #ffe2bd;
-}
-
-/* =================================
-   WALL PICTURES AND CLOCK
-================================= */
+/* WALL FRAMES */
 
 .wall-picture {
   position: absolute;
@@ -343,7 +260,6 @@ button {
   background: #95694b;
   border: 4px solid #704b37;
   box-shadow: 3px 4px #0002;
-  cursor: pointer;
 }
 
 .wall-picture span {
@@ -381,17 +297,18 @@ button {
   background: #d8c5a0;
 }
 
+/* CLOCK */
+
 .clock {
   position: absolute;
   z-index: 4;
-  top: 38%;
-  left: 22%;
+  top: 14%;
+  left: 25%;
   width: 7%;
   aspect-ratio: 1;
   border: 5px solid #8a6148;
   background: #f5e2bf;
   color: #87634a;
-  cursor: pointer;
   font-family: 'VT323', monospace;
   font-size: 17px;
 }
@@ -406,9 +323,7 @@ button {
   transform: rotate(35deg);
 }
 
-/* =================================
-   BOOKCASE
-================================= */
+/* BOOKSHELF */
 
 .bookcase {
   position: absolute;
@@ -452,7 +367,7 @@ button {
 
 .shelf-bottom {
   top: 66.66%;
-  border: none;
+  border: 0;
 }
 
 .book {
@@ -460,8 +375,6 @@ button {
   height: 78%;
   padding: 0;
   border: 3px solid #654333;
-  background: #d68a83;
-  cursor: pointer;
   box-shadow: inset 3px 0 #ffffff30;
 }
 
@@ -485,10 +398,10 @@ button {
   background: #b49abb;
 }
 
-.plant {
-  align-self: end;
-  font-size: clamp(18px, 3vw, 30px);
-  color: #657e60;
+.plant,
+.small-plant {
+  color: #718d6c;
+  font-size: 25px;
 }
 
 .basket {
@@ -499,7 +412,6 @@ button {
   color: #f5dfbf;
   display: grid;
   place-items: center;
-  cursor: pointer;
 }
 
 .jar {
@@ -507,7 +419,6 @@ button {
   border: 3px solid #758a77;
   color: #fff0c6;
   font-size: 20px;
-  cursor: pointer;
 }
 
 .mini-frame {
@@ -521,22 +432,39 @@ button {
 }
 
 .box-decoration {
-  width: 35%;
+  width: 25%;
   height: 65%;
   background: #d3b58b;
   border: 4px solid #77533e;
   color: #a9756e;
-  cursor: pointer;
 }
 
-.small-plant {
-  color: #718d6c;
-  font-size: 25px;
+.tiny-books {
+  display: flex;
+  gap: 2px;
+  align-items: end;
+  height: 65%;
 }
 
-/* =================================
-   FLOATING SHELF
-================================= */
+.tiny-books i {
+  display: block;
+  width: 8px;
+  height: 70%;
+  background: #d98d87;
+  border: 1px solid #684733;
+}
+
+.tiny-books i:nth-child(2) {
+  height: 90%;
+  background: #e6c27f;
+}
+
+.tiny-books i:nth-child(3) {
+  height: 60%;
+  background: #91a88b;
+}
+
+/* SMALL SHELF */
 
 .floating-shelf {
   position: absolute;
@@ -559,19 +487,12 @@ button {
   font-size: clamp(15px, 3vw, 28px);
 }
 
-.candle {
-  color: #f3c17c;
-  cursor: pointer;
-}
-
+.candle,
 .photo {
-  color: #e8b1a6;
   cursor: pointer;
 }
 
-/* =================================
-   COUCH
-================================= */
+/* COUCH */
 
 .couch {
   position: absolute;
@@ -663,9 +584,7 @@ button {
   right: 15%;
 }
 
-/* =================================
-   FLOOR
-================================= */
+/* FLOOR */
 
 .floor {
   position: absolute;
@@ -693,123 +612,64 @@ button {
     );
 }
 
-/* =================================
-   RUG
-================================= */
+/* RUG */
 
 .rug {
   position: absolute;
   z-index: 3;
-  left: 36%;
+  left: 34%;
   bottom: 3%;
-  width: 47%;
-  height: 20%;
+  width: 43%;
+  height: 15%;
+  background: #d8a9a0;
+  border: 6px solid #9b6e68;
   border-radius: 50%;
-  background: #d6a29a;
-  border: 7px dashed #f0d1b8;
-  box-shadow: inset 0 0 0 7px #bd8881;
+  display: grid;
+  place-items: center;
 }
 
 .rug-inner {
-  position: absolute;
-  inset: 12px;
-  border: 2px dashed #f6d9c1;
+  width: 90%;
+  height: 75%;
+  border: 3px dashed #f4d8bd;
   border-radius: 50%;
   display: flex;
-  justify-content: space-around;
   align-items: center;
-  color: #ffe6ce;
-  font-size: 17px;
+  justify-content: space-around;
+  color: #fff0dc;
 }
 
-/* =================================
-   TABLE AND ACCESSORIES
-================================= */
-
-.side-table {
-  position: absolute;
-  z-index: 7;
-  right: 24%;
-  bottom: 25%;
-  width: 15%;
-  height: 14%;
-}
-
-.table-top {
-  position: absolute;
-  width: 100%;
-  height: 20%;
-  background: #a77956;
-  border: 5px solid #704d36;
-}
-
-.table-leg {
-  position: absolute;
-  left: 15%;
-  top: 20%;
-  width: 70%;
-  height: 90%;
-  border-left: 6px solid #704d36;
-  border-right: 6px solid #704d36;
-}
-
-.tea-cup {
-  position: absolute;
-  top: -35px;
-  left: 15%;
-  border: none;
-  background: none;
-  font-size: clamp(15px, 3vw, 25px);
-  cursor: pointer;
-}
-
-.flower-vase {
-  position: absolute;
-  top: -36px;
-  right: 12%;
-  border: none;
-  background: none;
-  color: #c77e87;
-  font-size: clamp(16px, 3vw, 24px);
-  cursor: pointer;
-}
-
-/* =================================
-   FLOOR LAMP
-================================= */
+/* LAMP */
 
 .floor-lamp {
   position: absolute;
   z-index: 8;
-  left: 28%;
-  bottom: 42%;
+  left: 43%;
+  bottom: 25%;
   width: 7%;
-  height: 23%;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0;
+  height: 25%;
+  border: 0;
+  background: transparent;
 }
 
 .lamp-shade {
   position: absolute;
   top: 0;
-  left: 0;
-  width: 100%;
-  height: 48%;
-  background: #e6c18c;
-  border: 4px solid #98714f;
-  clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);
-  transition: .3s;
+  left: 10%;
+  width: 80%;
+  height: 35%;
+  background: #d9a47d;
+  clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
+  border-bottom: 4px solid #8a6045;
 }
 
 .lamp-stem {
   position: absolute;
-  top: 47%;
-  left: 46%;
-  width: 8%;
-  height: 43%;
-  background: #79543b;
+  top: 32%;
+  left: 47%;
+  width: 6%;
+  height: 58%;
+  background: #76513e;
 }
 
 .lamp-base {
@@ -818,117 +678,70 @@ button {
   left: 20%;
   width: 60%;
   height: 8%;
-  background: #79543b;
+  background: #684632;
 }
 
-.room.lamp-on .lamp-shade {
-  background: #ffe3a4;
-  box-shadow: 0 0 35px 15px #ffdb9145;
+/* SIDE TABLE */
+
+.side-table {
+  position: absolute;
+  z-index: 7;
+  right: 25%;
+  bottom: 24%;
+  width: 15%;
+  height: 14%;
 }
 
-.room.lamp-on::after {
-  content: "";
+.table-top {
+  position: absolute;
+  top: 20%;
+  width: 100%;
+  height: 15%;
+  background: #a97957;
+  border: 4px solid #684632;
+}
+
+.table-leg {
+  position: absolute;
+  top: 34%;
+  left: 45%;
+  width: 10%;
+  height: 65%;
+  background: #80583e;
+}
+
+.tea-cup,
+.flower-vase {
   position: absolute;
   z-index: 2;
-  left: 19%;
-  top: 20%;
-  width: 30%;
-  height: 48%;
-  background: #ffe5aa18;
-  pointer-events: none;
+  top: -8%;
+  border: 0;
+  background: transparent;
+  font-size: clamp(12px, 2vw, 22px);
 }
 
-/* =================================
-   CAT
-================================= */
-
-.cat-container {
-  position: absolute;
-  z-index: 12;
-  left: 45%;
-  bottom: 19%;
-  width: 13%;
-  max-width: 130px;
-  min-width: 85px;
-  aspect-ratio: 1;
-  animation: catBounce .34s ease-in-out infinite alternate;
-  cursor: pointer;
+.tea-cup {
+  left: 15%;
 }
 
-.cat-art {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  image-rendering: pixelated;
-  filter: drop-shadow(3px 4px 0 #43251940);
+.flower-vase {
+  right: 12%;
 }
 
-#tail {
-  transform-origin: 26px 18px;
-  animation: tailWag .45s ease-in-out infinite alternate;
-}
-
-@keyframes tailWag {
-  from {
-    transform: rotate(-10deg);
-  }
-  to {
-    transform: rotate(14deg);
-  }
-}
-
-@keyframes catBounce {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-9px);
-  }
-}
-
-.cat-shadow {
-  position: absolute;
-  z-index: -1;
-  bottom: -4%;
-  left: 20%;
-  width: 60%;
-  height: 10%;
-  background: #46312644;
-  border-radius: 50%;
-  animation: shadowPulse .34s ease-in-out infinite alternate;
-}
-
-@keyframes shadowPulse {
-  to {
-    transform: scaleX(.75);
-    opacity: .45;
-  }
-}
-
-/* =================================
-   TOYS
-================================= */
+/* CAT TOYS */
 
 .toy {
   position: absolute;
-  z-index: 13;
+  z-index: 10;
   padding: 0;
-  border: none;
+  border: 0;
   background: transparent;
-  cursor: pointer;
-  image-rendering: pixelated;
   transition: transform .2s;
 }
 
 .toy:hover {
-  transform: translateY(-5px) scale(1.12);
+  transform: translateY(-5px) scale(1.1);
 }
-
-.toy:active {
-  transform: scale(.85);
-}
-
-/* YARN */
 
 .yarn {
   left: 13%;
@@ -953,8 +766,6 @@ button {
   background: #e9a4a1;
   transform: rotate(25deg);
 }
-
-/* PLUSH */
 
 .plush {
   left: 30%;
@@ -984,8 +795,6 @@ button {
   color: #bd8580;
 }
 
-/* FISH */
-
 .fish {
   right: 34%;
   bottom: 10%;
@@ -996,224 +805,465 @@ button {
   border-radius: 50%;
 }
 
-.fish span {
-  position: absolute;
-  right: 20%;
-  top: 10%;
-  font-size: 10px;
-  color: #445766;
-}
-
-.fish::after {
-  content: "";
-  position: absolute;
-  right: -12px;
-  top: 1px;
-  border-left: 13px solid #9fb6c1;
-  border-top: 8px solid transparent;
-  border-bottom: 8px solid transparent;
-}
-
-/* BLOCKS */
-
 .blocks {
-  left: 40%;
-  bottom: 8%;
-  width: 9%;
-  height: 8%;
+  left: 45%;
+  bottom: 7%;
+  display: flex;
+  gap: 2px;
 }
 
 .blocks span {
-  position: absolute;
-  bottom: 0;
-  width: 33%;
-  height: 60%;
-  background: #e9bd77;
-  border: 3px solid #a77a50;
+  width: 12px;
+  height: 12px;
+  background: #d98c83;
+  border: 2px solid #805d4a;
 }
 
 .blocks span:nth-child(2) {
-  left: 33%;
-  height: 100%;
-  background: #a6b89b;
+  background: #e7c17e;
 }
 
 .blocks span:nth-child(3) {
-  left: 66%;
-  height: 75%;
-  background: #df9992;
+  background: #8da58a;
 }
-
-/* FEATHER */
 
 .feather {
-  right: 44%;
-  bottom: 8%;
-  font-size: clamp(23px, 4vw, 37px);
-  color: #849b79;
-  transform: rotate(35deg);
+  right: 42%;
+  bottom: 13%;
+  color: #f2d5a2;
+  font-size: 22px;
 }
-
-/* MOUSE */
 
 .mouse {
-  right: 12%;
-  bottom: 9%;
+  right: 5%;
+  bottom: 10%;
   width: 5%;
   height: 4%;
-  background: #aaa0a2;
-  border: 3px solid #716b75;
+  background: #b9a4b8;
+  border: 3px solid #6e5b70;
   border-radius: 50%;
 }
-
-.mouse span {
-  position: absolute;
-  top: -40%;
-  left: 20%;
-  width: 40%;
-  height: 60%;
-  border-radius: 50%;
-  background: #d69fa7;
-}
-
-.mouse::after {
-  content: "";
-  position: absolute;
-  width: 25px;
-  height: 3px;
-  background: #c68c88;
-  right: -23px;
-  bottom: 0;
-  transform: rotate(15deg);
-}
-
-/* STAR TOY */
 
 .star-toy {
-  right: 24%;
-  bottom: 7%;
-  color: #e9c276;
-  font-size: clamp(18px, 3vw, 30px);
+  right: 13%;
+  bottom: 8%;
+  color: #f2d18e;
+  font-size: 22px;
 }
 
-/* =================================
-   PARTICLES
-================================= */
+/* PIXEL CAT */
+
+.cat-container {
+  position: absolute;
+  z-index: 12;
+  left: 44%;
+  bottom: 14%;
+  width: 11%;
+  max-width: 110px;
+  min-width: 62px;
+  aspect-ratio: 1;
+  cursor: pointer;
+  transition:
+    left 1.5s linear,
+    bottom 1.5s linear;
+}
+
+.cat-art {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  image-rendering: pixelated;
+  filter: drop-shadow(3px 4px 0 #43251940);
+}
+
+#tail {
+  transform-origin: 26px 18px;
+  animation: tailWag .45s ease-in-out infinite alternate;
+}
+
+@keyframes tailWag {
+  to {
+    transform: rotate(14deg);
+  }
+}
+
+.cat-shadow {
+  position: absolute;
+  z-index: -1;
+  bottom: -4%;
+  left: 20%;
+  width: 60%;
+  height: 10%;
+  background: #46312644;
+  border-radius: 50%;
+}
+
+.cat-container.facing-left .cat-art {
+  transform: scaleX(-1);
+}
+
+.cat-container.walking {
+  animation: walkBob .22s infinite alternate;
+}
+
+@keyframes walkBob {
+  to {
+    translate: 0 -4px;
+  }
+}
+
+.cat-container.eating,
+.cat-container.drinking {
+  animation: nibble .3s infinite alternate;
+}
+
+@keyframes nibble {
+  to {
+    translate: 0 3px;
+  }
+}
+
+.cat-container.petted {
+  animation: petHop .3s ease 2;
+}
+
+@keyframes petHop {
+  50% {
+    translate: 0 -9px;
+  }
+}
+
+/* PIXEL ART FOOD AND WATER BOWLS */
+
+.cat-bowls {
+  position: absolute;
+  z-index: 11;
+  right: 5%;
+  bottom: 7%;
+  display: flex;
+  gap: 15px;
+  align-items: flex-end;
+}
+
+.pet-bowl {
+  position: relative;
+  width: 62px;
+  height: 49px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  image-rendering: pixelated;
+  transition: transform .2s;
+}
+
+.pet-bowl:hover {
+  transform: translateY(-4px);
+}
+
+.bowl-inside {
+  position: absolute;
+  left: 5px;
+  top: 12px;
+  width: 52px;
+  height: 29px;
+  background: #c77b71;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    94% 25%,
+    88% 25%,
+    88% 65%,
+    75% 65%,
+    75% 85%,
+    62% 85%,
+    62% 100%,
+    38% 100%,
+    38% 85%,
+    25% 85%,
+    25% 65%,
+    12% 65%,
+    12% 25%,
+    6% 25%
+  );
+}
+
+.bowl-rim {
+  position: absolute;
+  z-index: 2;
+  top: 7px;
+  left: 1px;
+  width: 60px;
+  height: 14px;
+  background: #f3b7a2;
+  clip-path: polygon(
+    0 30%,
+    12% 0,
+    88% 0,
+    100% 30%,
+    88% 100%,
+    12% 100%
+  );
+}
+
+.water-bowl .bowl-inside {
+  background: #719daf;
+}
+
+.water-bowl .bowl-rim {
+  background: #b4d8df;
+}
+
+.pixel-food,
+.pixel-water {
+  position: absolute;
+  top: 5px;
+  left: 15px;
+  width: 7px;
+  height: 6px;
+  background: #f4d18c;
+  box-shadow:
+    7px 0 #f4d18c,
+    14px 0 #f4d18c,
+    0 7px #e7ad72,
+    7px 7px #e7ad72,
+    14px 7px #e7ad72;
+}
+
+.pixel-water {
+  background: #d9f4ff;
+  box-shadow:
+    7px 0 #d9f4ff,
+    14px 0 #d9f4ff,
+    0 7px #a6d8ee,
+    7px 7px #a6d8ee,
+    14px 7px #a6d8ee;
+}
+
+.bowl-name {
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 100%;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #765541;
+  text-align: center;
+}
+
+.pet-bowl::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: 12px;
+  width: 40px;
+  height: 5px;
+  background: #0003;
+}
+
+.pet-bowl.empty .pixel-food,
+.pet-bowl.empty .pixel-water {
+  display: none;
+}
+
+/* DAY AND NIGHT */
+
+.time-controls {
+  position: absolute;
+  z-index: 30;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 7px;
+}
+
+.time-controls button {
+  border: 2px solid #987052;
+  border-radius: 20px;
+  padding: 7px 12px;
+  background: #fff0d9;
+  color: #694c3c;
+  font-size: clamp(9px, 1.2vw, 13px);
+  font-weight: 800;
+}
+
+.time-controls button.selected {
+  background: #d9b49b;
+  border-color: #79543b;
+}
+
+/* NIGHT MODE */
+
+.room.night::before {
+  content: "";
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(20, 25, 53, .52);
+  transition: background .6s;
+}
+
+.room.night .window-top {
+  background: linear-gradient(#343b5c, #687b8e);
+}
+
+.room.night .sun {
+  background: #f5e5bd;
+  box-shadow: 0 0 18px #f5e5bd;
+  width: 15%;
+}
+
+.room.night .sun::after {
+  content: "";
+  position: absolute;
+  background: #687b8e;
+  width: 100%;
+  height: 100%;
+  left: 9px;
+  top: -5px;
+  border-radius: 50%;
+}
+
+.room.night .distant-hills {
+  background: #566d68;
+}
+
+.room.night .distant-hills::before {
+  background: #6d8471;
+}
+
+.room.night .cloud {
+  background: #bbc1d1;
+  box-shadow: 10px -7px #bbc1d1, 20px 0 #bbc1d1;
+}
+
+.room.night .bowl-name {
+  color: #f5e6d8;
+}
+
+.room.night .lamp-shade {
+  background: #ffe3a4;
+  box-shadow: 0 0 25px 12px #ffe3a455;
+}
+
+.room.night.lamp-on::after {
+  content: "";
+  position: absolute;
+  z-index: 21;
+  pointer-events: none;
+  inset: 10% 0 0;
+  background: radial-gradient(
+    ellipse at 46% 65%,
+    #ffe3a455 0%,
+    #ffe3a41c 30%,
+    transparent 65%
+  );
+}
+
+.room.night .time-controls button {
+  background: #d9d1e8;
+  color: #49405f;
+}
+
+.room.night .time-controls button.selected {
+  background: #a99bbf;
+}
+
+/* SPARKLES */
 
 .particle {
   position: absolute;
-  z-index: 10;
-  color: #fff0c8;
+  z-index: 5;
+  color: #fff0d5;
   pointer-events: none;
-  animation: floatParticle 4s ease-in-out infinite alternate;
+  animation: twinkle 2s infinite alternate;
 }
 
-.p1 {left: 25%;top: 24%;}
-.p2 {left: 68%;top: 18%;animation-delay: 1s;}
-.p3 {left: 80%;top: 52%;animation-delay: 2s;}
-.p4 {left: 45%;top: 61%;animation-delay: .5s;}
-.p5 {left: 17%;top: 65%;animation-delay: 1.5s;}
-.p6 {left: 72%;top: 70%;animation-delay: 2.5s;}
+.p1 {
+  top: 65%;
+  left: 55%;
+}
 
-@keyframes floatParticle {
-  from {
-    opacity: .2;
-    transform: translateY(0);
-  }
+.p2 {
+  top: 18%;
+  left: 70%;
+}
+
+.p3 {
+  top: 60%;
+  right: 30%;
+}
+
+.p4 {
+  top: 78%;
+  left: 50%;
+}
+
+@keyframes twinkle {
   to {
-    opacity: .95;
-    transform: translateY(-18px);
+    opacity: .25;
+    transform: scale(.7);
   }
 }
 
-/* =================================
-   INTERACTIVE ELEMENTS
-================================= */
-
-.interactive {
-  transition: filter .2s, transform .2s;
-}
-
-.interactive:hover {
-  filter: brightness(1.18);
-  z-index: 20;
-}
-
-.interactive:focus-visible,
-.toy:focus-visible {
-  outline: 3px dashed #fff0c8;
-  outline-offset: 4px;
-}
+/* MESSAGE PANEL */
 
 .message-panel {
-  width: min(90%, 570px);
-  min-height: 48px;
-  margin: 23px auto 0;
-  padding: 12px 42px 12px 15px;
-  position: relative;
-  background: #f6dfc3;
-  border: 3px solid #a47a5d;
-  box-shadow: 4px 4px #0004;
-  color: #72513f;
-  font-size: 12px;
-  text-align: center;
+  width: min(700px, 95%);
+  margin-top: 17px;
+  padding: 13px 18px;
+  background: #fff0dc;
+  border: 3px solid #b88d70;
+  color: #76594c;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 5px #0002;
+}
+
+.message-panel button {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: #936a59;
+  font-size: 22px;
 }
 
 .message-star {
-  color: #c78a80;
-  margin-right: 8px;
+  color: #c38c83;
 }
 
-#closeMessage {
-  position: absolute;
-  right: 8px;
-  top: 5px;
-  border: none;
-  background: transparent;
-  font-size: 20px;
-  color: #916b5a;
-  cursor: pointer;
-}
-
-/* =================================
-   BUTTONS AND FOOTER
-================================= */
+/* FOOTER */
 
 .room-footer {
   text-align: center;
-  margin-top: 20px;
+  color: #f3dfc7;
 }
 
 .room-footer p {
-  color: #d8bfa7;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 2px;
 }
 
 .main-button {
-  padding: 12px 23px;
-  background: #f5d9b7;
-  color: #684b3c;
-  border: 3px solid #a47b5b;
+  border: 3px solid #d6ad88;
+  background: #f6dfc2;
+  color: #72503d;
+  padding: 12px 22px;
   font-family: 'VT323', monospace;
-  font-size: 25px;
-  box-shadow: 5px 5px #0005;
-  cursor: pointer;
-  transition: .2s;
+  font-size: 22px;
+  box-shadow: 4px 4px #0003;
+  transition: transform .2s;
 }
 
 .main-button:hover {
-  transform: translateY(-4px);
-  background: #ffebd0;
+  transform: translateY(-3px);
 }
 
-.main-button:active {
-  transform: translateY(2px);
-}
-
-/* =================================
-   LETTER PAGE
-================================= */
+/* LETTER PAGE */
 
 .letter-page {
   justify-content: center;
@@ -1315,11 +1365,9 @@ button {
   margin-top: 30px;
 }
 
-/* =================================
-   RESPONSIVE DESIGN
-================================= */
+/* MOBILE */
 
-@media(max-width: 650px) {
+@media (max-width: 650px) {
 
   .page {
     padding: 22px 10px 35px;
@@ -1346,8 +1394,6 @@ button {
   .cat-container {
     width: 18%;
     min-width: 65px;
-    left: 44%;
-    bottom: 18%;
   }
 
   .couch {
@@ -1397,12 +1443,12 @@ button {
 
   .clock {
     left: 17%;
-    top: 40%;
+    top: 15%;
   }
 
   .floor-lamp {
-    left: 27%;
-    bottom: 48%;
+    left: 49%;
+    bottom: 25%;
   }
 
   .side-table {
@@ -1436,16 +1482,24 @@ button {
     left: 38%;
   }
 
-  .mouse {
-    right: 5%;
+  .cat-bowls {
+    right: 3%;
+    bottom: 6%;
+    gap: 5px;
   }
 
-  .feather {
-    right: 42%;
+  .pet-bowl {
+    transform: scale(.85);
+    transform-origin: bottom right;
   }
 
-  .star-toy {
-    right: 13%;
+  .time-controls {
+    top: 6px;
+    right: 6px;
+  }
+
+  .time-controls button {
+    padding: 5px 8px;
   }
 
   .letter-content {
@@ -1462,426 +1516,4 @@ button {
     right: 15px;
     top: 15px;
   }
-}
-
-@media(prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* =================================
-   CLICKABILITY FIX
-================================= */
-
-.room {
-  position: relative;
-  isolation: isolate;
-  touch-action: manipulation;
-}
-
-.room button,
-.room [data-message],
-.room .window-decoration,
-.room .cat-container {
-  pointer-events: auto !important;
-  touch-action: manipulation;
-  cursor: pointer;
-}
-
-/* Make sure decorations receive taps */
-.room .wall-picture,
-.room .clock,
-.room .book,
-.room .basket,
-.room .jar,
-.room .box-decoration,
-.room .tea-cup,
-.room .flower-vase,
-.room .floor-lamp,
-.room .toy {
-  position: absolute;
-}
-
-/* Prevent decorative overlays from blocking clicks */
-.wall-pattern,
-.window-frame,
-.particle,
-.cat-shadow,
-.floorboards,
-.couch-seam {
-  pointer-events: none !important;
-}
-
-/* Keep the interactive window accessible */
-.window-decoration {
-  z-index: 16 !important;
-}
-
-.curtain {
-  pointer-events: none;
-}
-
-.bookcase {
-  z-index: 17;
-}
-
-.wall-picture,
-.clock,
-.floating-shelf,
-.floor-lamp,
-.side-table {
-  pointer-events: auto;
-}
-
-.toy {
-  z-index: 25 !important;
-}
-
-.cat-container {
-  z-index: 26 !important;
-}
-
-
-/* =====================================
-   DAY AND NIGHT CONTROLS
-===================================== */
-
-.time-controls {
-  position: absolute;
-  z-index: 30;
-  top: 12px;
-  right: 12px;
-  display: flex;
-  gap: 7px;
-}
-
-.time-controls button {
-  border: 2px solid #987052;
-  border-radius: 20px;
-  padding: 7px 12px;
-  background: #fff0d9;
-  color: #694c3c;
-  font-size: clamp(9px, 1.2vw, 13px);
-  font-weight: 800;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.time-controls button:hover {
-  transform: translateY(-3px);
-  background: #ffe0bd;
-}
-
-/* =====================================
-   FULL ROOM NIGHT EFFECT
-===================================== */
-
-.room {
-  transition: background .7s ease;
-}
-
-.room.night::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 9;
-  pointer-events: none;
-  background: rgba(20, 25, 53, .48);
-  transition: background .7s ease;
-}
-
-.room.night .wall {
-  background: #77738d;
-}
-
-.room.night .floor {
-  background: #67516a;
-}
-
-.room.night .floorboards {
-  opacity: .55;
-}
-
-.room.night .rug {
-  filter: brightness(.65);
-}
-
-.room.night .lamp-shade {
-  background: #ffe3a4;
-  box-shadow: 0 0 25px 12px #ffe3a455;
-}
-
-/* Extra lamp glow */
-
-.room.night.lamp-on::after {
-  content: "";
-  position: absolute;
-  z-index: 10;
-  pointer-events: none;
-  inset: 10% 0 0;
-  background: radial-gradient(
-    ellipse at 40% 62%,
-    #ffe3a433 0%,
-    #ffe3a414 30%,
-    transparent 65%
-  );
-}
-
-/* =====================================
-   BETTER FURNITURE PLACEMENT
-===================================== */
-
-/* Move the clock away from the curtains */
-
-.clock {
-  top: 12%;
-  left: 27%;
-  width: 7%;
-}
-
-/* Align the wall pictures */
-
-.picture-one {
-  top: 12%;
-  left: 5%;
-}
-
-.picture-two {
-  top: 12%;
-  right: 5%;
-}
-
-.picture-three {
-  top: 34%;
-  left: 5%;
-}
-
-/* Move lamp beside the couch */
-
-.floor-lamp {
-  left: 39%;
-  bottom: 22%;
-  width: 7%;
-  height: 24%;
-}
-
-/* Make bookshelf look fuller */
-
-.bookcase {
-  right: 3%;
-  top: 35%;
-  width: 22%;
-  height: 43%;
-}
-
-.book {
-  border-radius: 2px;
-  transition: transform .2s;
-}
-
-.book:hover {
-  transform: translateY(-7px);
-}
-
-.shelf-top::after {
-  content: "✧";
-  color: #f5d69f;
-  font-size: 23px;
-  margin-right: 5px;
-}
-
-.shelf-middle::after {
-  content: "♡";
-  color: #e7a6a2;
-  font-size: 23px;
-  margin-right: 5px;
-}
-
-.shelf-bottom::after {
-  content: "✦";
-  color: #f3d69f;
-  font-size: 22px;
-  margin-right: 8px;
-}
-
-/* More bookshelf decorations */
-
-.bookcase::after {
-  content: "♡  ✧  ♡";
-  position: absolute;
-  top: -29px;
-  right: 4px;
-  color: #f6d7bd;
-  font-size: 17px;
-}
-
-/* =====================================
-   CAT WALKING ANIMATION
-===================================== */
-
-.cat-container {
-  z-index: 12;
-  left: 43%;
-  bottom: 13%;
-  transition:
-    left 2.5s ease-in-out,
-    bottom 2s ease-in-out;
-  will-change: left, bottom;
-}
-
-.cat-container.walking {
-  animation: catWalk .22s ease-in-out infinite alternate;
-}
-
-.cat-art {
-  transition: transform .3s;
-}
-
-.cat-container.facing-left .cat-art {
-  transform: scaleX(-1);
-}
-
-@keyframes catWalk {
-  from {
-    translate: 0 0;
-  }
-  to {
-    translate: 0 -5px;
-  }
-}
-
-/* =====================================
-   FOOD AND WATER BOWLS
-===================================== */
-
-.cat-bowls {
-  position: absolute;
-  z-index: 13;
-  bottom: 7%;
-  right: 5%;
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
-}
-
-.pet-bowl {
-  position: relative;
-  width: clamp(48px, 7vw, 70px);
-  height: clamp(38px, 5vw, 48px);
-  border: 4px solid #79513e;
-  border-radius: 8px 8px 24px 24px;
-  box-shadow: 0 5px 0 #60402f;
-  cursor: pointer;
-  transition: transform .2s;
-}
-
-.pet-bowl:hover {
-  transform: translateY(-5px);
-}
-
-.food-bowl {
-  background: #e7a28e;
-}
-
-.water-bowl {
-  background: #9cbfce;
-}
-
-.bowl-content {
-  display: block;
-  font-size: clamp(16px, 2.5vw, 23px);
-  line-height: 1;
-}
-
-.bowl-label {
-  position: absolute;
-  top: -18px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: #fff0dc;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  white-space: nowrap;
-}
-
-.room.night .bowl-label {
-  color: #e5d8ed;
-}
-
-.pet-bowl.empty {
-  opacity: .55;
-}
-
-.pet-bowl.empty .bowl-content {
-  filter: grayscale(1);
-}
-
-/* Small feedback animation */
-
-.pet-bowl.bowl-bounce {
-  animation: bowlBounce .35s ease;
-}
-
-@keyframes bowlBounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-9px); }
-}
-
-/* =====================================
-   MOBILE ADJUSTMENTS
-===================================== */
-
-@media (max-width: 600px) {
-  .room {
-    min-height: 360px;
-  }
-
-  .cat-container {
-    min-width: 65px;
-  }
-
-  .time-controls {
-    top: 6px;
-    right: 6px;
-  }
-
-  .time-controls button {
-    padding: 5px 8px;
-  }
-
-  .cat-bowls {
-    right: 3%;
-    bottom: 5%;
-    gap: 7px;
-  }
-
-  .floor-lamp {
-    left: 39%;
-  }
-}
-
-.message-panel {
-  position: relative;
-  z-index: 30;
-}
-
-.time-controls button.selected {
-  background: #d9b49b;
-  border-color: #79543b;
-  box-shadow: 0 2px 5px #0002;
-}
-
-.room.night .time-controls button {
-  background: #d9d1e8;
-  color: #49405f;
-}
-
-.room.night .time-controls button.selected {
-  background: #a99bbf;
 }
