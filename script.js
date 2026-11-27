@@ -1,151 +1,118 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  // =====================================
   // ELEMENTS
-  // =====================================
 
   const room = document.querySelector(".room");
-  const roomPage = document.getElementById("roomPage");
-  const letterPage = document.getElementById("letterPage");
-
   const cat = document.getElementById("cat");
+
   const foodBowl = document.getElementById("foodBowl");
   const waterBowl = document.getElementById("waterBowl");
 
   const message = document.getElementById("messageText");
 
+  const roomPage = document.getElementById("roomPage");
+  const letterPage = document.getElementById("letterPage");
+
   let foodAvailable = true;
   let waterAvailable = true;
   let catBusy = false;
-  let wanderTimer = null;
+  let wanderTimer;
 
   const say = text => {
-    if (message) message.textContent = text;
+    message.textContent = text;
   };
 
   const wait = ms =>
     new Promise(resolve => setTimeout(resolve, ms));
 
 
-  // =====================================
   // DAY AND NIGHT
-  // =====================================
 
-  function setTime(isNight) {
+  function setTime(night) {
 
-    room.classList.toggle("night", isNight);
+    room.classList.toggle("night", night);
 
     document.getElementById("dayButton")
-      .classList.toggle("selected", !isNight);
+      .classList.toggle("selected", !night);
 
     document.getElementById("nightButton")
-      .classList.toggle("selected", isNight);
+      .classList.toggle("selected", night);
 
     say(
-      isNight
-        ? "Goodnight! The stars are out. ☾"
-        : "Hello sunshine! ☀"
+      night
+        ? "Goodnight, Brimsley! The stars are out. ☾"
+        : "Good morning, Brimsley! ☀"
     );
 
   }
 
   document.getElementById("dayButton")
-    .addEventListener("click", () => setTime(false));
+    .addEventListener("click", () => {
+      setTime(false);
+    });
 
   document.getElementById("nightButton")
-    .addEventListener("click", () => setTime(true));
-
-  document.querySelector(".window-decoration")
     .addEventListener("click", () => {
-      setTime(!room.classList.contains("night"));
+      setTime(true);
     });
 
 
-  // =====================================
   // LAMP
-  // =====================================
 
   document.getElementById("lamp")
-    .addEventListener("click", event => {
-
-      event.stopPropagation();
+    .addEventListener("click", () => {
 
       room.classList.toggle("lamp-on");
 
       say(
         room.classList.contains("lamp-on")
           ? "The lamp is glowing warmly. ✨"
-          : "The lamp is resting. ♡"
+          : "The lamp has been turned off. ♡"
       );
 
     });
 
 
-  // =====================================
   // CLICKABLE DECORATIONS
-  // =====================================
 
   document.querySelectorAll("[data-message]")
     .forEach(item => {
 
-      item.addEventListener("click", event => {
-
-        event.stopPropagation();
-
+      item.addEventListener("click", () => {
         say(item.dataset.message);
-
-        if (item.classList.contains("toy")) {
-
-          item.animate(
-            [
-              { transform: "translateY(0)" },
-              { transform: "translateY(-9px)" },
-              { transform: "translateY(0)" }
-            ],
-            { duration: 350 }
-          );
-
-        }
-
       });
 
     });
 
 
-  // =====================================
   // CAT FACING DIRECTION
-  // =====================================
 
-  function setFacing(targetLeft) {
+  function setFacing(target) {
 
     const current = parseFloat(cat.style.left) || 44;
 
     cat.classList.toggle(
       "facing-left",
-      targetLeft < current
+      target < current
     );
 
   }
 
 
-  // =====================================
   // CAT MOVEMENT
-  // =====================================
 
-  async function moveCat(leftPercent, bottomPercent) {
+  async function moveCat(left, bottom) {
 
-    if (!cat || !room) return;
-
-    setFacing(leftPercent);
+    setFacing(left);
 
     cat.classList.add("walking");
 
     cat.style.left =
-      `${Math.max(0, Math.min(88, leftPercent))}%`;
+      Math.max(0, Math.min(88, left)) + "%";
 
     cat.style.bottom =
-      `${Math.max(3, Math.min(35, bottomPercent))}%`;
+      Math.max(3, Math.min(35, bottom)) + "%";
 
     await wait(1550);
 
@@ -154,37 +121,30 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  // =====================================
-  // WALK TO FOOD OR WATER BOWL
-  // =====================================
+  // WALK TO BOWL
 
   async function walkToBowl(bowl) {
 
     const roomRect = room.getBoundingClientRect();
     const bowlRect = bowl.getBoundingClientRect();
 
-    const catWidth = cat.getBoundingClientRect().width;
+    const catWidth =
+      cat.getBoundingClientRect().width;
 
-    const leftPx =
-      bowlRect.left - roomRect.left - catWidth * 0.72;
+    const left =
+      (bowlRect.left - roomRect.left - catWidth * .72)
+      / roomRect.width * 100;
 
-    const leftPercent =
-      (leftPx / roomRect.width) * 100;
+    const bottom =
+      (roomRect.bottom - bowlRect.bottom + 2)
+      / roomRect.height * 100;
 
-    const bottomPx =
-      roomRect.bottom - bowlRect.bottom + 2;
-
-    const bottomPercent =
-      (bottomPx / roomRect.height) * 100;
-
-    await moveCat(leftPercent, bottomPercent);
+    await moveCat(left, bottom);
 
   }
 
 
-  // =====================================
   // CAT WANDERING
-  // =====================================
 
   function scheduleWander(delay = 1200) {
 
@@ -221,25 +181,23 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  // =====================================
   // EATING AND DRINKING
-  // =====================================
 
-  async function useBowl(bowl, kind) {
+  async function useBowl(bowl, type) {
 
     if (catBusy) return;
 
     const available =
-      kind === "food"
+      type === "food"
         ? foodAvailable
         : waterAvailable;
 
     if (!available) {
 
       say(
-        kind === "food"
-          ? "The food bowl is empty. Double-click it to refill! ♡"
-          : "The water bowl is empty. Double-click it to refill! ♡"
+        type === "food"
+          ? "Brimsley's food bowl is empty! Double-click to refill. ♡"
+          : "Brimsley's water bowl is empty! Double-click to refill. ♡"
       );
 
       return;
@@ -251,32 +209,35 @@ document.addEventListener("DOMContentLoaded", () => {
     clearTimeout(wanderTimer);
 
     say(
-      kind === "food"
-        ? "The kitty is walking over for a snack! ♡"
-        : "The kitty is walking over for a drink! ♡"
+      type === "food"
+        ? "Brimsley is walking over for a snack! ♡"
+        : "Brimsley is walking over for a drink! 💧"
     );
 
-    // Walk towards the selected bowl
+    // Walk towards bowl
+
     await walkToBowl(bowl);
 
-    // Empty the bowl
-    bowl.classList.add("empty");
+    // Empty bowl
 
-    if (kind === "food") {
+    if (type === "food") {
       foodAvailable = false;
     } else {
       waterAvailable = false;
     }
 
+    bowl.classList.add("empty");
+
     // Eating or drinking animation
+
     cat.classList.add(
-      kind === "food" ? "eating" : "drinking"
+      type === "food" ? "eating" : "drinking"
     );
 
     say(
-      kind === "food"
-        ? "Munch munch! The kitty is enjoying its food. ♡"
-        : "Lap lap lap! Fresh water! 💧"
+      type === "food"
+        ? "Munch munch! Brimsley is enjoying the food. ♡"
+        : "Lap lap lap! Brimsley is drinking fresh water. 💧"
     );
 
     await wait(2800);
@@ -284,22 +245,19 @@ document.addEventListener("DOMContentLoaded", () => {
     cat.classList.remove("eating", "drinking");
 
     say(
-      kind === "food"
-        ? "All done! What a happy little kitty. ♡"
-        : "The kitty feels refreshed! ♡"
+      type === "food"
+        ? "Brimsley finished the food! What a happy kitty. ♡"
+        : "Brimsley feels refreshed! ♡"
     );
 
     catBusy = false;
 
-    // Resume wandering
     scheduleWander(900);
 
   }
 
 
-  // =====================================
   // FOOD BOWL
-  // =====================================
 
   foodBowl.addEventListener("click", () => {
 
@@ -308,9 +266,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 
-  // =====================================
   // WATER BOWL
-  // =====================================
 
   waterBowl.addEventListener("click", () => {
 
@@ -319,53 +275,43 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 
-  // =====================================
   // REFILL FOOD
-  // DOUBLE-CLICK THE BOWL
-  // =====================================
 
   foodBowl.addEventListener("dblclick", event => {
 
     event.preventDefault();
-    event.stopPropagation();
 
     foodAvailable = true;
 
     foodBowl.classList.remove("empty");
 
-    say("Food refilled! Your kitty can have another snack. ♡");
+    say("Brimsley's food bowl has been refilled! ♡");
 
   });
 
 
-  // =====================================
   // REFILL WATER
-  // DOUBLE-CLICK THE BOWL
-  // =====================================
 
   waterBowl.addEventListener("dblclick", event => {
 
     event.preventDefault();
-    event.stopPropagation();
 
     waterAvailable = true;
 
     waterBowl.classList.remove("empty");
 
-    say("Fresh water added! 💧");
+    say("Fresh water for Brimsley! 💧");
 
   });
 
 
-  // =====================================
   // PET THE CAT
-  // =====================================
 
   function petCat() {
 
     if (catBusy) return;
 
-    say("Prrrr... the kitty loves attention! ♡");
+    say("Prrrr... Brimsley loves attention! ♡");
 
     cat.classList.add("petted");
 
@@ -377,7 +323,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   }
 
+
   cat.addEventListener("click", petCat);
+
 
   cat.addEventListener("keydown", event => {
 
@@ -395,9 +343,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 
-  // =====================================
   // OPEN LETTER
-  // =====================================
 
   document.getElementById("openLetter")
     .addEventListener("click", () => {
@@ -413,9 +359,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-  // =====================================
-  // RETURN TO LIVING ROOM
-  // =====================================
+  // BACK TO ROOM
 
   document.getElementById("backToRoom")
     .addEventListener("click", () => {
@@ -431,23 +375,19 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-  // =====================================
   // CLOSE MESSAGE
-  // =====================================
 
   document.getElementById("closeMessage")
     .addEventListener("click", () => {
 
-      say("A cozy little room with a happy kitten. ♡");
+      say("Welcome to Brimsley's cozy little home! ♡");
 
     });
 
 
-  // =====================================
-  // START THE LITTLE WORLD
-  // =====================================
+  // START BRIMSLEY'S WORLD
 
-  say("Welcome! Explore every little corner. ♡");
+  say("Welcome! Brimsley is happy to see you. ♡");
 
   scheduleWander(700);
 
