@@ -22,8 +22,14 @@
 
   <div class="room-frame">
 
-    <div class="room">
+   <div class="room">
 
+  <!-- DAY AND NIGHT CONTROLS -->
+  <div class="time-controls">
+    <button type="button" id="dayButton">☀ DAY</button>
+    <button type="button" id="nightButton">☾ NIGHT</button>
+  </div>
+      
       <!-- WALLPAPER -->
       <div class="wall">
         <div class="wall-pattern"></div>
@@ -187,6 +193,25 @@
       </button>
 
       <!-- PIXEL CAT -->
+<!-- CAT FOOD AND WATER STATION -->
+<div class="cat-bowls">
+
+  <button class="pet-bowl food-bowl interactive"
+    id="foodBowl"
+    data-message="Yummy! Your kitty is enjoying its food. ♡">
+    <span class="bowl-label">FOOD</span>
+    <span class="bowl-content" id="foodContent">🐟</span>
+  </button>
+
+  <button class="pet-bowl water-bowl interactive"
+    id="waterBowl"
+    data-message="Your kitty is drinking some fresh water. ♡">
+    <span class="bowl-label">WATER</span>
+    <span class="bowl-content">💧</span>
+  </button>
+
+</div>
+     
       <div class="cat-container" id="cat">
 
         <svg class="cat-art" viewBox="0 0 32 32"
