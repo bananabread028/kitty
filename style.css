@@ -1001,3 +1001,66 @@ button {
     font-size: 13px;
   }
 }
+
+
+/* INTERACTION FIX */
+
+.room::before,
+.room::after {
+  pointer-events: none !important;
+}
+
+.room.night::before,
+.room.night::after {
+  pointer-events: none !important;
+}
+
+.time-controls {
+  position: absolute;
+  z-index: 35;
+}
+
+.cat-container {
+  z-index: 25;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.cat-bowls {
+  z-index: 26;
+  pointer-events: auto;
+}
+
+.pet-bowl {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.floor-lamp,
+.toy,
+.wall-picture,
+.clock {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.room button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.toy-bounce {
+  animation: toyBounce .35s ease;
+}
+
+@keyframes toyBounce {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+/* BRIMSLEY'S ORIGINAL SOFT COLORS */
+
+.cat-art {
+  image-rendering: pixelated;
+  filter: drop-shadow(3px 4px 0 #43251940);
+}
