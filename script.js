@@ -1,331 +1,454 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+  // =====================================
+  // ELEMENTS
+  // =====================================
+
   const room = document.querySelector(".room");
   const roomPage = document.getElementById("roomPage");
   const letterPage = document.getElementById("letterPage");
 
-  const panel = document.getElementById("messagePanel");
-  const message = document.getElementById("messageText");
-
   const cat = document.getElementById("cat");
-  const lamp = document.getElementById("lamp");
-
-  const dayButton = document.getElementById("dayButton");
-  const nightButton = document.getElementById("nightButton");
-
   const foodBowl = document.getElementById("foodBowl");
   const waterBowl = document.getElementById("waterBowl");
 
+  const message = document.getElementById("messageText");
+
   let foodAvailable = true;
   let waterAvailable = true;
+  let catBusy = false;
+  let wanderTimer = null;
 
-  function say(text) {
-    if (!message || !panel) return;
-    message.textContent = text;
-  }
+  const say = text => {
+    if (message) message.textContent = text;
+  };
 
-  // =================================
+  const wait = ms =>
+    new Promise(resolve => setTimeout(resolve, ms));
+
+
+  // =====================================
   // DAY AND NIGHT
-  // =================================
+  // =====================================
 
   function setTime(isNight) {
+
     room.classList.toggle("night", isNight);
 
-    if (dayButton) {
-      dayButton.classList.toggle("selected", !isNight);
-    }
+    document.getElementById("dayButton")
+      .classList.toggle("selected", !isNight);
 
-    if (nightButton) {
-      nightButton.classList.toggle("selected", isNight);
-    }
+    document.getElementById("nightButton")
+      .classList.toggle("selected", isNight);
 
-    say(isNight
-      ? "Goodnight! The little room is getting sleepy. ☾"
-      : "Good morning! Hello sunshine! ☀");
+    say(
+      isNight
+        ? "Goodnight! The stars are out. ☾"
+        : "Hello sunshine! ☀"
+    );
+
   }
 
-  dayButton?.addEventListener("click", () => {
-    setTime(false);
-  });
+  document.getElementById("dayButton")
+    .addEventListener("click", () => setTime(false));
 
-  nightButton?.addEventListener("click", () => {
-    setTime(true);
-  });
+  document.getElementById("nightButton")
+    .addEventListener("click", () => setTime(true));
 
-  // Keep the window clickable too
   document.querySelector(".window-decoration")
-    ?.addEventListener("click", () => {
+    .addEventListener("click", () => {
       setTime(!room.classList.contains("night"));
     });
 
-  // =================================
+
+  // =====================================
   // LAMP
-  // =================================
+  // =====================================
 
-  lamp?.addEventListener("click", () => {
-    room.classList.toggle("lamp-on");
+  document.getElementById("lamp")
+    .addEventListener("click", event => {
 
-    say(room.classList.contains("lamp-on")
-      ? "The little lamp is glowing warmly. ✨"
-      : "The lamp has been turned off. ♡");
-  });
-
-  // =================================
-  // CLICKABLE DECORATIONS
-  // =================================
-
-  document.querySelectorAll("[data-message]").forEach(item => {
-
-    if (
-      item.id === "lamp" ||
-      item.id === "foodBowl" ||
-      item.id === "waterBowl"
-    ) return;
-
-    item.addEventListener("click", event => {
       event.stopPropagation();
 
-      say(item.dataset.message);
+      room.classList.toggle("lamp-on");
 
-      if (item.classList.contains("toy")) {
-        item.classList.remove("toy-bounce");
+      say(
+        room.classList.contains("lamp-on")
+          ? "The lamp is glowing warmly. ✨"
+          : "The lamp is resting. ♡"
+      );
 
-        void item.offsetWidth;
-
-        item.classList.add("toy-bounce");
-      }
     });
 
-  });
 
-  // =================================
-  // CAT WALKING
-  // =================================
+  // =====================================
+  // CLICKABLE DECORATIONS
+  // =====================================
 
-  let catTimer;
+  document.querySelectorAll("[data-message]")
+    .forEach(item => {
 
-  function moveCat() {
+      item.addEventListener("click", event => {
 
-    if (!cat || !room || !roomPage.classList.contains("active")) {
-      return;
-    }
+        event.stopPropagation();
 
-    const positions = [
-      { left: 40, bottom: 12 },
-      { left: 53, bottom: 10 },
-      { left: 67, bottom: 12 },
-      { left: 77, bottom: 9 },
-      { left: 61, bottom: 14 },
-      { left: 46, bottom: 11 },
-      { left: 30, bottom: 10 },
-      { left: 18, bottom: 12 }
-    ];
+        say(item.dataset.message);
 
-    const position =
-      positions[Math.floor(Math.random() * positions.length)];
+        if (item.classList.contains("toy")) {
 
-    const currentLeft = parseFloat(cat.style.left) || 43;
+          item.animate(
+            [
+              { transform: "translateY(0)" },
+              { transform: "translateY(-9px)" },
+              { transform: "translateY(0)" }
+            ],
+            { duration: 350 }
+          );
+
+        }
+
+      });
+
+    });
+
+
+  // =====================================
+  // CAT FACING DIRECTION
+  // =====================================
+
+  function setFacing(targetLeft) {
+
+    const current = parseFloat(cat.style.left) || 44;
 
     cat.classList.toggle(
       "facing-left",
-      position.left < currentLeft
+      targetLeft < current
     );
 
+  }
+
+
+  // =====================================
+  // CAT MOVEMENT
+  // =====================================
+
+  async function moveCat(leftPercent, bottomPercent) {
+
+    if (!cat || !room) return;
+
+    setFacing(leftPercent);
+
     cat.classList.add("walking");
 
-    cat.style.left = position.left + "%";
-    cat.style.bottom = position.bottom + "%";
+    cat.style.left =
+      `${Math.max(0, Math.min(88, leftPercent))}%`;
 
-    clearTimeout(catTimer);
+    cat.style.bottom =
+      `${Math.max(3, Math.min(35, bottomPercent))}%`;
 
-    catTimer = setTimeout(() => {
-      cat.classList.remove("walking");
+    await wait(1550);
 
-      catTimer = setTimeout(moveCat, 1200 + Math.random() * 1800);
-
-    }, 2500);
+    cat.classList.remove("walking");
 
   }
 
-  moveCat();
 
-  // =================================
-  // CAT INTERACTION
-  // =================================
+  // =====================================
+  // WALK TO FOOD OR WATER BOWL
+  // =====================================
 
-  const catMessages = [
-    "Prrrr... hello! ♡",
-    "The kitten is exploring its little home!",
-    "Meow! Do you want to play?",
-    "Someone is having a lovely day!",
-    "A tiny orange ball of happiness. ♡",
-    "The kitty is looking for snacks!"
-  ];
+  async function walkToBowl(bowl) {
 
-  cat?.addEventListener("click", () => {
+    const roomRect = room.getBoundingClientRect();
+    const bowlRect = bowl.getBoundingClientRect();
 
-    say(catMessages[
-      Math.floor(Math.random() * catMessages.length)
-    ]);
+    const catWidth = cat.getBoundingClientRect().width;
 
-    cat.classList.add("walking");
+    const leftPx =
+      bowlRect.left - roomRect.left - catWidth * 0.72;
+
+    const leftPercent =
+      (leftPx / roomRect.width) * 100;
+
+    const bottomPx =
+      roomRect.bottom - bowlRect.bottom + 2;
+
+    const bottomPercent =
+      (bottomPx / roomRect.height) * 100;
+
+    await moveCat(leftPercent, bottomPercent);
+
+  }
+
+
+  // =====================================
+  // CAT WANDERING
+  // =====================================
+
+  function scheduleWander(delay = 1200) {
+
+    clearTimeout(wanderTimer);
+
+    if (
+      !catBusy &&
+      roomPage.classList.contains("active")
+    ) {
+
+      wanderTimer = setTimeout(wander, delay);
+
+    }
+
+  }
+
+
+  async function wander() {
+
+    if (
+      catBusy ||
+      !roomPage.classList.contains("active")
+    ) return;
+
+    const left = 8 + Math.random() * 78;
+    const bottom = 8 + Math.random() * 12;
+
+    await moveCat(left, bottom);
+
+    scheduleWander(
+      1300 + Math.random() * 1800
+    );
+
+  }
+
+
+  // =====================================
+  // EATING AND DRINKING
+  // =====================================
+
+  async function useBowl(bowl, kind) {
+
+    if (catBusy) return;
+
+    const available =
+      kind === "food"
+        ? foodAvailable
+        : waterAvailable;
+
+    if (!available) {
+
+      say(
+        kind === "food"
+          ? "The food bowl is empty. Double-click it to refill! ♡"
+          : "The water bowl is empty. Double-click it to refill! ♡"
+      );
+
+      return;
+
+    }
+
+    catBusy = true;
+
+    clearTimeout(wanderTimer);
+
+    say(
+      kind === "food"
+        ? "The kitty is walking over for a snack! ♡"
+        : "The kitty is walking over for a drink! ♡"
+    );
+
+    // Walk towards the selected bowl
+    await walkToBowl(bowl);
+
+    // Empty the bowl
+    bowl.classList.add("empty");
+
+    if (kind === "food") {
+      foodAvailable = false;
+    } else {
+      waterAvailable = false;
+    }
+
+    // Eating or drinking animation
+    cat.classList.add(
+      kind === "food" ? "eating" : "drinking"
+    );
+
+    say(
+      kind === "food"
+        ? "Munch munch! The kitty is enjoying its food. ♡"
+        : "Lap lap lap! Fresh water! 💧"
+    );
+
+    await wait(2800);
+
+    cat.classList.remove("eating", "drinking");
+
+    say(
+      kind === "food"
+        ? "All done! What a happy little kitty. ♡"
+        : "The kitty feels refreshed! ♡"
+    );
+
+    catBusy = false;
+
+    // Resume wandering
+    scheduleWander(900);
+
+  }
+
+
+  // =====================================
+  // FOOD BOWL
+  // =====================================
+
+  foodBowl.addEventListener("click", () => {
+
+    useBowl(foodBowl, "food");
+
+  });
+
+
+  // =====================================
+  // WATER BOWL
+  // =====================================
+
+  waterBowl.addEventListener("click", () => {
+
+    useBowl(waterBowl, "water");
+
+  });
+
+
+  // =====================================
+  // REFILL FOOD
+  // DOUBLE-CLICK THE BOWL
+  // =====================================
+
+  foodBowl.addEventListener("dblclick", event => {
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    foodAvailable = true;
+
+    foodBowl.classList.remove("empty");
+
+    say("Food refilled! Your kitty can have another snack. ♡");
+
+  });
+
+
+  // =====================================
+  // REFILL WATER
+  // DOUBLE-CLICK THE BOWL
+  // =====================================
+
+  waterBowl.addEventListener("dblclick", event => {
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    waterAvailable = true;
+
+    waterBowl.classList.remove("empty");
+
+    say("Fresh water added! 💧");
+
+  });
+
+
+  // =====================================
+  // PET THE CAT
+  // =====================================
+
+  function petCat() {
+
+    if (catBusy) return;
+
+    say("Prrrr... the kitty loves attention! ♡");
+
+    cat.classList.add("petted");
 
     setTimeout(() => {
-      cat.classList.remove("walking");
+
+      cat.classList.remove("petted");
+
     }, 700);
 
-  });
-
-  // =================================
-  // FEED THE CAT
-  // =================================
-
-  foodBowl?.addEventListener("click", event => {
-
-    event.stopPropagation();
-
-    if (!foodAvailable) {
-      say("The food bowl is empty! Time to refill it. ♡");
-      return;
-    }
-
-    foodAvailable = false;
-
-    foodBowl.classList.add("empty");
-
-    document.getElementById("foodContent").textContent = "♡";
-
-    foodBowl.classList.add("bowl-bounce");
-
-    say("Yummy! The kitty finished its food! 🐟");
-
-    cat.style.left = "78%";
-    cat.style.bottom = "11%";
-
-    cat.classList.remove("facing-left");
-    cat.classList.add("walking");
-
-    setTimeout(() => {
-      cat.classList.remove("walking");
-    }, 2500);
-
-  });
-
-  // =================================
-  // GIVE THE CAT WATER
-  // =================================
-
-  waterBowl?.addEventListener("click", event => {
-
-    event.stopPropagation();
-
-    if (!waterAvailable) {
-      say("The water bowl needs a refill! 💧");
-      return;
-    }
-
-    waterAvailable = false;
-
-    waterBowl.classList.add("empty");
-
-    document.querySelector("#waterBowl .bowl-content")
-      .textContent = "♡";
-
-    waterBowl.classList.add("bowl-bounce");
-
-    say("The kitty had a refreshing drink! 💧");
-
-    cat.style.left = "78%";
-    cat.style.bottom = "11%";
-
-    cat.classList.remove("facing-left");
-    cat.classList.add("walking");
-
-    setTimeout(() => {
-      cat.classList.remove("walking");
-    }, 2500);
-
-  });
-
-  // =================================
-  // REFILL BOWLS
-  // =================================
-
-  function refillBowl(bowl, content, original) {
-
-    bowl.addEventListener("dblclick", event => {
-
-      event.stopPropagation();
-
-      if (bowl === foodBowl) {
-        foodAvailable = true;
-      } else {
-        waterAvailable = true;
-      }
-
-      bowl.classList.remove("empty");
-      bowl.classList.remove("bowl-bounce");
-
-      content.textContent = original;
-
-      say("All refilled! Your kitty is ready for more. ♡");
-
-    });
-
   }
 
-  refillBowl(
-    foodBowl,
-    document.getElementById("foodContent"),
-    "🐟"
-  );
+  cat.addEventListener("click", petCat);
 
-  refillBowl(
-    waterBowl,
-    document.querySelector("#waterBowl .bowl-content"),
-    "💧"
-  );
+  cat.addEventListener("keydown", event => {
 
-  // =================================
-  // LETTER PAGE
-  // =================================
+    if (
+      event.key === "Enter" ||
+      event.key === " "
+    ) {
+
+      event.preventDefault();
+
+      petCat();
+
+    }
+
+  });
+
+
+  // =====================================
+  // OPEN LETTER
+  // =====================================
 
   document.getElementById("openLetter")
-    ?.addEventListener("click", () => {
+    .addEventListener("click", () => {
 
-      clearTimeout(catTimer);
+      clearTimeout(wanderTimer);
 
       roomPage.classList.remove("active");
+
       letterPage.classList.add("active");
 
       window.scrollTo(0, 0);
 
     });
 
+
+  // =====================================
+  // RETURN TO LIVING ROOM
+  // =====================================
+
   document.getElementById("backToRoom")
-    ?.addEventListener("click", () => {
+    .addEventListener("click", () => {
 
       letterPage.classList.remove("active");
+
       roomPage.classList.add("active");
 
       window.scrollTo(0, 0);
 
-      moveCat();
+      scheduleWander(300);
 
     });
 
-  // =================================
+
+  // =====================================
   // CLOSE MESSAGE
-  // =================================
+  // =====================================
 
   document.getElementById("closeMessage")
-    ?.addEventListener("click", () => {
+    .addEventListener("click", () => {
 
       say("A cozy little room with a happy kitten. ♡");
 
     });
 
+
+  // =====================================
+  // START THE LITTLE WORLD
+  // =====================================
+
   say("Welcome! Explore every little corner. ♡");
+
+  scheduleWander(700);
 
 });
