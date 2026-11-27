@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,10 +8,7 @@
   <link rel="stylesheet" href="style.css">
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
-
 <body>
-
-<!-- ================= LIVING ROOM PAGE ================= -->
 
 <main id="roomPage" class="page active">
 
@@ -22,15 +20,15 @@
 
   <div class="room-frame">
 
-   <div class="room">
+    <section class="room">
 
-  <!-- DAY AND NIGHT CONTROLS -->
-  <div class="time-controls">
-    <button type="button" id="dayButton">☀ DAY</button>
-    <button type="button" id="nightButton">☾ NIGHT</button>
-  </div>
-      
-      <!-- WALLPAPER -->
+      <!-- DAY AND NIGHT -->
+      <div class="time-controls">
+        <button type="button" id="dayButton" class="selected">☀ DAY</button>
+        <button type="button" id="nightButton">☾ NIGHT</button>
+      </div>
+
+      <!-- WALL -->
       <div class="wall">
         <div class="wall-pattern"></div>
       </div>
@@ -51,62 +49,62 @@
       <div class="curtain curtain-left"></div>
       <div class="curtain curtain-right"></div>
 
-      <!-- WALL PICTURES -->
-      <button class="wall-picture picture-one interactive"
+      <!-- WALL FRAMES AND CLOCK -->
+      <button class="wall-picture picture-one"
         data-message="A little picture of a sunny day. ☀">
         <span>☀</span>
       </button>
 
-      <button class="wall-picture picture-two interactive"
+      <button class="wall-picture picture-two"
         data-message="A little reminder that lovely things exist. ♡">
         <span>♡</span>
       </button>
 
-      <button class="wall-picture picture-three interactive"
+      <button class="wall-picture picture-three"
         data-message="A tiny painting of a peaceful afternoon.">
         <span>✿</span>
       </button>
 
-      <!-- WALL CLOCK -->
-      <button class="clock interactive"
+      <button class="clock"
         data-message="Tick tock. There's no need to rush.">
         <span>12</span>
         <i></i>
       </button>
 
-      <!-- BOOKCASE -->
+      <!-- BOOKSHELF -->
       <div class="bookcase">
+
         <div class="case-top"></div>
 
         <div class="shelf-row shelf-top">
-          <button class="book book-a interactive" data-message="A little book full of adventures."></button>
-          <button class="book book-b interactive" data-message="A story about finding your way home."></button>
-          <button class="book book-c interactive" data-message="A book of lovely little memories."></button>
-          <button class="book book-d interactive" data-message="This one is still waiting to be read."></button>
-          <div class="plant">
-            <span>♣</span>
-          </div>
+          <button class="book book-a" data-message="A little book full of adventures."></button>
+          <button class="book book-b" data-message="A story about finding your way home."></button>
+          <button class="book book-c" data-message="A book of lovely little memories."></button>
+          <button class="book book-d" data-message="This one is still waiting to be read."></button>
+          <div class="plant">♣</div>
         </div>
 
         <div class="shelf-row shelf-middle">
-          <div class="basket interactive" data-message="A basket full of little things.">
-            <span>♡</span>
-          </div>
-          <button class="jar interactive" data-message="A jar of imaginary stardust.">✦</button>
+          <div class="basket" data-message="A basket full of little things.">♡</div>
+          <button class="jar" data-message="A jar of imaginary stardust.">✦</button>
           <div class="mini-frame">✿</div>
         </div>
 
         <div class="shelf-row shelf-bottom">
-          <button class="box-decoration interactive" data-message="A little box containing happy memories.">♡</button>
+          <button class="box-decoration" data-message="A little box containing happy memories.">♡</button>
           <div class="small-plant">♣</div>
+          <div class="tiny-books">
+            <i></i><i></i><i></i>
+          </div>
         </div>
+
       </div>
 
-      <!-- WALL SHELF -->
+      <!-- SMALL WALL SHELF -->
       <div class="floating-shelf">
         <div class="shelf-item pot">♣</div>
-        <div class="shelf-item candle interactive" data-message="A tiny candle, glowing softly.">▰</div>
-        <div class="shelf-item photo interactive" data-message="A little photograph worth keeping.">♡</div>
+        <div class="shelf-item candle" data-message="A tiny candle, glowing softly.">▰</div>
+        <div class="shelf-item photo" data-message="A little photograph worth keeping.">♡</div>
       </div>
 
       <!-- COUCH -->
@@ -116,6 +114,7 @@
           <div class="pillow pillow-one">✿</div>
           <div class="pillow pillow-two">♡</div>
         </div>
+
         <div class="couch-seat"></div>
         <div class="couch-arm arm-left"></div>
         <div class="couch-arm arm-right"></div>
@@ -123,25 +122,31 @@
         <div class="couch-leg leg-right"></div>
       </div>
 
-      <!-- FLOOR LAMP -->
-      <button class="floor-lamp interactive" id="lamp"
-        data-message="The lamp makes everything feel a little warmer.">
+      <!-- LAMP -->
+      <button class="floor-lamp" id="lamp"
+        aria-label="Toggle lamp">
         <div class="lamp-shade"></div>
         <div class="lamp-stem"></div>
         <div class="lamp-base"></div>
       </button>
 
-      <!-- SMALL TABLE -->
+      <!-- SIDE TABLE -->
       <div class="side-table">
         <div class="table-top"></div>
         <div class="table-leg"></div>
-        <button class="tea-cup interactive"
-          data-message="A warm cup of tea. Take a little break.">☕</button>
-        <button class="flower-vase interactive"
-          data-message="Fresh little flowers for the room.">✿</button>
+
+        <button class="tea-cup"
+          data-message="A warm cup of tea. Take a little break.">
+          ☕
+        </button>
+
+        <button class="flower-vase"
+          data-message="Fresh little flowers for the room.">
+          ✿
+        </button>
       </div>
 
-      <!-- RUG -->
+      <!-- FLOOR AND RUG -->
       <div class="rug">
         <div class="rug-inner">
           <span>✦</span>
@@ -150,76 +155,83 @@
         </div>
       </div>
 
-      <!-- FLOOR -->
       <div class="floor">
         <div class="floorboards"></div>
       </div>
 
-      <!-- TOYS -->
-      <button class="toy yarn interactive"
+      <!-- CAT TOYS -->
+      <button class="toy yarn"
         data-message="A peachy ball of yarn. The kitten's favorite!">
         <span></span>
       </button>
 
-      <button class="toy plush interactive"
+      <button class="toy plush"
         data-message="A little bunny plushie. Very soft and very loved.">
         <span class="plush-ear"></span>
         <span class="plush-face">♡</span>
       </button>
 
-      <button class="toy fish interactive"
-        data-message="A tiny fish plushie. No actual fish were harmed.">
+      <button class="toy fish"
+        data-message="A tiny fish plushie.">
         <span>•</span>
       </button>
 
-      <button class="toy blocks interactive"
+      <button class="toy blocks"
         data-message="A collection of colorful building blocks.">
         <span></span><span></span><span></span>
       </button>
 
-      <button class="toy feather interactive"
+      <button class="toy feather"
         data-message="A feather! The kitten has discovered treasure.">
         ✦
       </button>
 
-      <button class="toy mouse interactive"
+      <button class="toy mouse"
         data-message="A little toy mouse, ready for an adventure.">
         <span></span>
       </button>
 
-      <button class="toy star-toy interactive"
-        data-message="A little star toy. It belongs in this happy place.">
+      <button class="toy star-toy"
+        data-message="A little star toy.">
         ★
       </button>
 
+      <!-- PIXEL ART FOOD AND WATER BOWLS -->
+      <div class="cat-bowls">
+
+        <button type="button" class="pet-bowl food-bowl"
+          id="foodBowl" aria-label="Feed the cat">
+
+          <span class="bowl-rim"></span>
+          <span class="bowl-inside">
+            <span class="pixel-food"></span>
+          </span>
+          <span class="bowl-name">FOOD</span>
+
+        </button>
+
+        <button type="button" class="pet-bowl water-bowl"
+          id="waterBowl" aria-label="Give the cat water">
+
+          <span class="bowl-rim"></span>
+          <span class="bowl-inside">
+            <span class="pixel-water"></span>
+          </span>
+          <span class="bowl-name">WATER</span>
+
+        </button>
+
+      </div>
+
       <!-- PIXEL CAT -->
-<!-- CAT FOOD AND WATER STATION -->
-<div class="cat-bowls">
-
-  <button class="pet-bowl food-bowl interactive"
-    id="foodBowl"
-    data-message="Yummy! Your kitty is enjoying its food. ♡">
-    <span class="bowl-label">FOOD</span>
-    <span class="bowl-content" id="foodContent">🐟</span>
-  </button>
-
-  <button class="pet-bowl water-bowl interactive"
-    id="waterBowl"
-    data-message="Your kitty is drinking some fresh water. ♡">
-    <span class="bowl-label">WATER</span>
-    <span class="bowl-content">💧</span>
-  </button>
-
-</div>
-     
-      <div class="cat-container" id="cat">
+      <div class="cat-container" id="cat"
+        role="button" tabindex="0"
+        aria-label="Pet the orange kitten">
 
         <svg class="cat-art" viewBox="0 0 32 32"
-             xmlns="http://www.w3.org/2000/svg"
-             shape-rendering="crispEdges"
-             aria-label="Peach-orange pixel kitten">
+          xmlns="http://www.w3.org/2000/svg"
+          shape-rendering="crispEdges">
 
-          <!-- Tail -->
           <g id="tail">
             <rect x="24" y="17" width="3" height="3" fill="#432519"/>
             <rect x="26" y="14" width="3" height="5" fill="#432519"/>
@@ -227,25 +239,17 @@
             <rect x="25" y="11" width="4" height="3" fill="#432519"/>
             <rect x="25" y="12" width="3" height="5" fill="#E99B70"/>
             <rect x="27" y="14" width="2" height="4" fill="#F5B28D"/>
-            <rect x="26" y="17" width="2" height="3" fill="#E99B70"/>
           </g>
 
-          <!-- Body outline -->
           <rect x="9" y="15" width="15" height="13" fill="#432519"/>
           <rect x="8" y="17" width="17" height="10" fill="#432519"/>
           <rect x="10" y="16" width="13" height="12" fill="#E99B70"/>
-
-          <!-- Body orange shading -->
           <rect x="17" y="18" width="6" height="8" fill="#E48E67"/>
           <rect x="19" y="21" width="4" height="5" fill="#D9845F"/>
           <rect x="11" y="18" width="5" height="8" fill="#F4B18D"/>
-
-          <!-- Belly -->
           <rect x="11" y="19" width="6" height="8" fill="#FFD7C0"/>
           <rect x="12" y="21" width="5" height="6" fill="#FFE0CB"/>
-          <rect x="10" y="22" width="3" height="4" fill="#FFD7C0"/>
 
-          <!-- Legs -->
           <rect x="9" y="25" width="3" height="3" fill="#432519"/>
           <rect x="10" y="26" width="2" height="2" fill="#F5B28D"/>
           <rect x="15" y="26" width="3" height="2" fill="#432519"/>
@@ -253,78 +257,41 @@
           <rect x="21" y="25" width="3" height="3" fill="#432519"/>
           <rect x="21" y="26" width="2" height="2" fill="#E99B70"/>
 
-          <!-- Head silhouette -->
           <rect x="7" y="6" width="17" height="13" fill="#432519"/>
           <rect x="8" y="5" width="15" height="15" fill="#432519"/>
 
-          <!-- Ears -->
           <rect x="8" y="2" width="4" height="6" fill="#432519"/>
           <rect x="9" y="3" width="2" height="4" fill="#E99B70"/>
           <rect x="19" y="2" width="4" height="6" fill="#432519"/>
           <rect x="20" y="3" width="2" height="4" fill="#E99B70"/>
 
-          <!-- Head color -->
           <rect x="9" y="6" width="13" height="12" fill="#E99B70"/>
           <rect x="8" y="8" width="15" height="8" fill="#F0A67F"/>
           <rect x="10" y="5" width="11" height="12" fill="#EFA17A"/>
 
-          <!-- Face cream area -->
           <rect x="8" y="11" width="5" height="6" fill="#FFD8C0"/>
           <rect x="10" y="10" width="6" height="7" fill="#FFE0CB"/>
           <rect x="9" y="13" width="7" height="4" fill="#FFE0CB"/>
 
-          <!-- Forehead highlight -->
-          <rect x="9" y="8" width="2" height="3" fill="#F7BE9C"/>
-          <rect x="19" y="8" width="2" height="3" fill="#F7BE9C"/>
-
-          <!-- Eyes -->
           <rect x="10" y="11" width="2" height="3" fill="#282432"/>
           <rect x="17" y="11" width="2" height="3" fill="#282432"/>
-          <rect x="10" y="11" width="1" height="1" fill="#59617D"/>
-          <rect x="17" y="11" width="1" height="1" fill="#59617D"/>
-
-          <!-- Muzzle -->
-          <rect x="12" y="14" width="4" height="3" fill="#FFE0CB"/>
-          <rect x="13" y="14" width="2" height="1" fill="#E99B70"/>
-          <rect x="12" y="15" width="1" height="1" fill="#F0C19F"/>
-
-          <!-- Nose -->
-          <rect x="13" y="14" width="2" height="1" fill="#CE7885"/>
-
-          <!-- Blush -->
-          <rect x="8" y="14" width="3" height="1" fill="#DF8999"/>
-          <rect x="18" y="14" width="3" height="1" fill="#DF8999"/>
-
-          <!-- Whiskers -->
-          <rect x="6" y="14" width="2" height="1" fill="#432519"/>
-          <rect x="5" y="15" width="2" height="1" fill="#432519"/>
-          <rect x="21" y="14" width="2" height="1" fill="#432519"/>
-          <rect x="22" y="15" width="2" height="1" fill="#432519"/>
-
-          <!-- Orange markings -->
-          <rect x="14" y="7" width="2" height="1" fill="#D98760"/>
-          <rect x="15" y="8" width="1" height="2" fill="#D98760"/>
-
-          <!-- Tail tip -->
-          <rect x="27" y="12" width="2" height="2" fill="#FFD1B5"/>
+          <rect x="13" y="15" width="3" height="2" fill="#9D6260"/>
 
         </svg>
 
         <div class="cat-shadow"></div>
       </div>
 
-      <!-- AMBIENT PARTICLES -->
+      <!-- LITTLE SPARKLES -->
       <div class="particle p1">✦</div>
       <div class="particle p2">✧</div>
       <div class="particle p3">✦</div>
       <div class="particle p4">✧</div>
-      <div class="particle p5">·</div>
-      <div class="particle p6">·</div>
 
-    </div>
+    </section>
   </div>
 
-  <!-- INTERACTION MESSAGE -->
+  <!-- MESSAGE PANEL -->
   <div class="message-panel" id="messagePanel">
     <span class="message-star">✧</span>
     <span id="messageText">A cozy little room with a very happy kitten.</span>
@@ -340,9 +307,7 @@
 
 </main>
 
-
-<!-- ================= LETTER PAGE ================= -->
-
+<!-- LETTER PAGE -->
 <main id="letterPage" class="page letter-page">
 
   <div class="letter-card">
@@ -353,7 +318,9 @@
 
     <div class="envelope-stamp">♡</div>
 
-    <p class="letter-eyebrow">A LITTLE SOMETHING, JUST FOR YOU</p>
+    <p class="letter-eyebrow">
+      A LITTLE SOMETHING, JUST FOR YOU
+    </p>
 
     <h1>A NOTE FROM THE HEART</h1>
 
@@ -369,24 +336,23 @@
       </p>
 
       <p>
-        Thank you for the conversations, the laughter, the
-        unexpected moments, and all the little memories that
-        somehow become special. Sometimes, the simplest things
-        leave the warmest impressions.
+        Thank you for the conversations, the laughter, the unexpected
+        moments, and all the little memories that somehow become
+        special. Sometimes, the simplest things leave the warmest
+        impressions.
       </p>
 
       <p>
         I hope life is gentle with you. I hope you find happiness
         in ordinary places, comfort in quiet moments, and beauty
-        in things you never expected. I hope there are always
-        little reasons to look forward to tomorrow.
+        in things you never expected.
       </p>
 
       <p>
-        When things become overwhelming, remember that you
-        don't need to have everything figured out immediately.
-        Take your time. Allow yourself to rest, grow, learn,
-        and experience life one day at a time.
+        When things become overwhelming, remember that you don't
+        need to have everything figured out immediately. Take your
+        time. Allow yourself to rest, grow, learn, and experience
+        life one day at a time.
       </p>
 
       <p>
@@ -396,10 +362,9 @@
       </p>
 
       <p>
-        This little world, with its scattered toys, warm
-        furniture, and energetic little cat, was put together
-        with care. Every detail is a tiny way of sharing
-        something good.
+        This little world, with its scattered toys, warm furniture,
+        and energetic little cat, was put together with care.
+        Every detail is a tiny way of sharing something good.
       </p>
 
       <p>
@@ -408,10 +373,10 @@
         worth appreciating.
       </p>
 
-      <div class="letter-signature">
+      <p class="letter-signature">
         With lots of appreciation,<br>
         someone who wanted to make something special.
-      </div>
+      </p>
 
     </article>
 
@@ -419,14 +384,14 @@
       ✦ · ♡ · ✧ · ♡ · ✦
     </div>
 
-  </div>
+    <button class="main-button return-button" id="backToRoom">
+      ← BACK TO THE LITTLE WORLD
+    </button>
 
-  <button class="main-button return-button" id="backToRoom">
-    ← BACK TO THE LITTLE WORLD
-  </button>
+  </div>
 
 </main>
 
-<script src="script.js?v=4"></script>
+<script src="script.js"></script>
 </body>
 </html>
