@@ -4,233 +4,126 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A Little World of Warmth ♡</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Brimsley's Little World ♡</title>
+
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
+
 <body>
 
 <main id="roomPage" class="page active">
 
   <header class="heading">
-    <div class="tiny-stars">✦ · ✧ · ✦</div>
-    <h1>A LITTLE WORLD OF ITS OWN</h1>
+    <div>✦ · ✧ · ✦</div>
+    <h1>BRIMSLEY'S LITTLE WORLD</h1>
     <p>WELCOME TO THIS LITTLE CORNER OF COMFORT</p>
   </header>
 
   <div class="room-frame">
-
     <section class="room">
 
-      <!-- DAY AND NIGHT -->
       <div class="time-controls">
-        <button type="button" id="dayButton" class="selected">☀ DAY</button>
-        <button type="button" id="nightButton">☾ NIGHT</button>
+        <button id="dayButton" class="selected">☀ DAY</button>
+        <button id="nightButton">☾ NIGHT</button>
       </div>
 
-      <!-- WALL -->
-      <div class="wall">
-        <div class="wall-pattern"></div>
-      </div>
+      <div class="wall"></div>
 
       <!-- WINDOW -->
-      <div class="window-decoration">
-        <div class="window-top">
+      <div class="window">
+        <div class="window-view">
           <div class="sun"></div>
-          <div class="cloud cloud-one"></div>
-          <div class="cloud cloud-two"></div>
-          <div class="distant-hills"></div>
-          <div class="window-divider-v"></div>
-          <div class="window-divider-h"></div>
+          <div class="cloud"></div>
+          <div class="hills"></div>
+          <div class="window-v"></div>
+          <div class="window-h"></div>
         </div>
-        <div class="window-frame"></div>
       </div>
 
-      <div class="curtain curtain-left"></div>
-      <div class="curtain curtain-right"></div>
+      <div class="curtain left"></div>
+      <div class="curtain right"></div>
 
-      <!-- WALL FRAMES AND CLOCK -->
-      <button class="wall-picture picture-one"
-        data-message="A little picture of a sunny day. ☀">
-        <span>☀</span>
-      </button>
+      <!-- WALL DECORATIONS -->
+      <button class="picture pic1" data-message="A little sunshine for your day!">☀</button>
+      <button class="picture pic2" data-message="A little reminder that lovely things exist.">♡</button>
+      <button class="picture pic3" data-message="Flowers make everything better.">✿</button>
 
-      <button class="wall-picture picture-two"
-        data-message="A little reminder that lovely things exist. ♡">
-        <span>♡</span>
-      </button>
-
-      <button class="wall-picture picture-three"
-        data-message="A tiny painting of a peaceful afternoon.">
-        <span>✿</span>
-      </button>
-
-      <button class="clock"
-        data-message="Tick tock. There's no need to rush.">
-        <span>12</span>
-        <i></i>
-      </button>
+      <button class="clock" data-message="Tick tock. There's no need to rush.">12</button>
 
       <!-- BOOKSHELF -->
       <div class="bookcase">
-
-        <div class="case-top"></div>
-
-        <div class="shelf-row shelf-top">
-          <button class="book book-a" data-message="A little book full of adventures."></button>
-          <button class="book book-b" data-message="A story about finding your way home."></button>
-          <button class="book book-c" data-message="A book of lovely little memories."></button>
-          <button class="book book-d" data-message="This one is still waiting to be read."></button>
-          <div class="plant">♣</div>
+        <div class="shelf">
+          <div class="book b1"></div>
+          <div class="book b2"></div>
+          <div class="book b3"></div>
+          <div class="book b4"></div>
+          <span class="shelf-item">♣</span>
         </div>
 
-        <div class="shelf-row shelf-middle">
-          <div class="basket" data-message="A basket full of little things.">♡</div>
-          <button class="jar" data-message="A jar of imaginary stardust.">✦</button>
-          <div class="mini-frame">✿</div>
+        <div class="shelf">
+          <span class="basket">♡</span>
+          <span class="jar">✦</span>
+          <span class="mini-frame">✿</span>
         </div>
 
-        <div class="shelf-row shelf-bottom">
-          <button class="box-decoration" data-message="A little box containing happy memories.">♡</button>
-          <div class="small-plant">♣</div>
-          <div class="tiny-books">
-            <i></i><i></i><i></i>
-          </div>
+        <div class="shelf">
+          <span class="basket">★</span>
+          <span class="shelf-item">♣</span>
+          <div class="book b1"></div>
+          <div class="book b2"></div>
         </div>
-
       </div>
 
-      <!-- SMALL WALL SHELF -->
-      <div class="floating-shelf">
-        <div class="shelf-item pot">♣</div>
-        <div class="shelf-item candle" data-message="A tiny candle, glowing softly.">▰</div>
-        <div class="shelf-item photo" data-message="A little photograph worth keeping.">♡</div>
+      <div class="small-shelf">
+        <span>♣</span>
+        <span data-message="A little candle to brighten the room.">▰</span>
+        <span>♡</span>
       </div>
 
       <!-- COUCH -->
       <div class="couch">
         <div class="couch-back">
-          <div class="couch-seam"></div>
-          <div class="pillow pillow-one">✿</div>
-          <div class="pillow pillow-two">♡</div>
+          <div class="pillow one">✿</div>
+          <div class="pillow two">♡</div>
         </div>
-
         <div class="couch-seat"></div>
-        <div class="couch-arm arm-left"></div>
-        <div class="couch-arm arm-right"></div>
-        <div class="couch-leg leg-left"></div>
-        <div class="couch-leg leg-right"></div>
+        <div class="arm left"></div>
+        <div class="arm right"></div>
       </div>
 
       <!-- LAMP -->
-      <button class="floor-lamp" id="lamp"
-        aria-label="Toggle lamp">
+      <button class="floor-lamp" id="lamp" aria-label="Toggle lamp">
         <div class="lamp-shade"></div>
         <div class="lamp-stem"></div>
         <div class="lamp-base"></div>
       </button>
 
-      <!-- SIDE TABLE -->
+      <!-- TABLE -->
       <div class="side-table">
         <div class="table-top"></div>
         <div class="table-leg"></div>
-
-        <button class="tea-cup"
-          data-message="A warm cup of tea. Take a little break.">
-          ☕
-        </button>
-
-        <button class="flower-vase"
-          data-message="Fresh little flowers for the room.">
-          ✿
-        </button>
       </div>
 
-      <!-- FLOOR AND RUG -->
-      <div class="rug">
-        <div class="rug-inner">
-          <span>✦</span>
-          <span>♡</span>
-          <span>✦</span>
-        </div>
-      </div>
+      <!-- FLOOR -->
+      <div class="floor"></div>
+      <div class="rug">✦　♡　✦</div>
 
-      <div class="floor">
-        <div class="floorboards"></div>
-      </div>
+      <!-- TOYS -->
+      <button class="toy yarn" data-message="Brimsley's favorite ball of yarn!"></button>
+      <button class="toy plush" data-message="A little plushie for Brimsley."></button>
+      <button class="toy fish" data-message="A fish toy! How exciting!">•</button>
+      <button class="toy blocks" data-message="Colorful little blocks."></button>
+      <button class="toy feather" data-message="A little feather!">✦</button>
 
-      <!-- CAT TOYS -->
-      <button class="toy yarn"
-        data-message="A peachy ball of yarn. The kitten's favorite!">
-        <span></span>
-      </button>
-
-      <button class="toy plush"
-        data-message="A little bunny plushie. Very soft and very loved.">
-        <span class="plush-ear"></span>
-        <span class="plush-face">♡</span>
-      </button>
-
-      <button class="toy fish"
-        data-message="A tiny fish plushie.">
-        <span>•</span>
-      </button>
-
-      <button class="toy blocks"
-        data-message="A collection of colorful building blocks.">
-        <span></span><span></span><span></span>
-      </button>
-
-      <button class="toy feather"
-        data-message="A feather! The kitten has discovered treasure.">
-        ✦
-      </button>
-
-      <button class="toy mouse"
-        data-message="A little toy mouse, ready for an adventure.">
-        <span></span>
-      </button>
-
-      <button class="toy star-toy"
-        data-message="A little star toy.">
-        ★
-      </button>
-
-      <!-- PIXEL ART FOOD AND WATER BOWLS -->
-      <div class="cat-bowls">
-
-        <button type="button" class="pet-bowl food-bowl"
-          id="foodBowl" aria-label="Feed the cat">
-
-          <span class="bowl-rim"></span>
-          <span class="bowl-inside">
-            <span class="pixel-food"></span>
-          </span>
-          <span class="bowl-name">FOOD</span>
-
-        </button>
-
-        <button type="button" class="pet-bowl water-bowl"
-          id="waterBowl" aria-label="Give the cat water">
-
-          <span class="bowl-rim"></span>
-          <span class="bowl-inside">
-            <span class="pixel-water"></span>
-          </span>
-          <span class="bowl-name">WATER</span>
-
-        </button>
-
-      </div>
-
-      <!-- PIXEL CAT -->
-      <div class="cat-container" id="cat"
-        role="button" tabindex="0"
-        aria-label="Pet the orange kitten">
+      <!-- BRIMSLEY -->
+      <div class="cat-container" id="cat" tabindex="0" role="button" aria-label="Pet Brimsley">
 
         <svg class="cat-art" viewBox="0 0 32 32"
-          xmlns="http://www.w3.org/2000/svg"
-          shape-rendering="crispEdges">
+        xmlns="http://www.w3.org/2000/svg"
+        shape-rendering="crispEdges">
 
           <g id="tail">
             <rect x="24" y="17" width="3" height="3" fill="#432519"/>
@@ -243,9 +136,11 @@
 
           <rect x="9" y="15" width="15" height="13" fill="#432519"/>
           <rect x="8" y="17" width="17" height="10" fill="#432519"/>
+
           <rect x="10" y="16" width="13" height="12" fill="#E99B70"/>
           <rect x="17" y="18" width="6" height="8" fill="#E48E67"/>
           <rect x="19" y="21" width="4" height="5" fill="#D9845F"/>
+
           <rect x="11" y="18" width="5" height="8" fill="#F4B18D"/>
           <rect x="11" y="19" width="6" height="8" fill="#FFD7C0"/>
           <rect x="12" y="21" width="5" height="6" fill="#FFE0CB"/>
@@ -278,53 +173,64 @@
           <rect x="13" y="15" width="3" height="2" fill="#9D6260"/>
 
         </svg>
-
-        <div class="cat-shadow"></div>
       </div>
 
-      <!-- LITTLE SPARKLES -->
-      <div class="particle p1">✦</div>
-      <div class="particle p2">✧</div>
-      <div class="particle p3">✦</div>
-      <div class="particle p4">✧</div>
+      <!-- FOOD AND WATER BOWLS -->
+      <div class="cat-bowls">
+
+        <button class="pet-bowl food-bowl" id="foodBowl" aria-label="Feed Brimsley">
+          <div class="bowl-art">
+            <div class="bowl-outline"></div>
+            <div class="bowl-body"></div>
+            <div class="bowl-center">
+              <div class="bowl-food"></div>
+            </div>
+          </div>
+          <div class="bowl-shadow"></div>
+          <span class="bowl-name">BRIMSLEY</span>
+        </button>
+
+        <button class="pet-bowl water-bowl" id="waterBowl" aria-label="Give Brimsley water">
+          <div class="bowl-art">
+            <div class="bowl-outline"></div>
+            <div class="bowl-body"></div>
+            <div class="bowl-center">
+              <div class="bowl-water"></div>
+            </div>
+          </div>
+          <div class="bowl-shadow"></div>
+          <span class="bowl-name">BRIMSLEY</span>
+        </button>
+
+      </div>
 
     </section>
   </div>
 
-  <!-- MESSAGE PANEL -->
-  <div class="message-panel" id="messagePanel">
-    <span class="message-star">✧</span>
-    <span id="messageText">A cozy little room with a very happy kitten.</span>
-    <button id="closeMessage" aria-label="Close message">×</button>
+  <div class="message-panel">
+    <span>✧</span>
+    <span id="messageText">Welcome to Brimsley's cozy little home! ♡</span>
+    <button id="closeMessage">×</button>
   </div>
 
   <div class="room-footer">
-    <p>✧ click around and explore the little details ✧</p>
-    <button class="main-button" id="openLetter">
-      OPEN YOUR LITTLE LETTER →
-    </button>
+    <p>✧ CLICK AROUND AND EXPLORE ✧</p>
+    <button class="main-button" id="openLetter">OPEN YOUR LITTLE LETTER →</button>
   </div>
 
 </main>
 
 <!-- LETTER PAGE -->
+
 <main id="letterPage" class="page letter-page">
 
   <div class="letter-card">
 
-    <div class="letter-top-decoration">
-      ✧ ─────── ♡ ─────── ✧
-    </div>
-
-    <div class="envelope-stamp">♡</div>
-
-    <p class="letter-eyebrow">
-      A LITTLE SOMETHING, JUST FOR YOU
-    </p>
+    <p class="letter-decoration">✧ ───── ♡ ───── ✧</p>
 
     <h1>A NOTE FROM THE HEART</h1>
 
-    <div class="letter-divider">✿ · · · ✿</div>
+    <p class="letter-decoration">✿ · · · ✿</p>
 
     <article class="letter-content">
 
@@ -337,9 +243,7 @@
 
       <p>
         Thank you for the conversations, the laughter, the unexpected
-        moments, and all the little memories that somehow become
-        special. Sometimes, the simplest things leave the warmest
-        impressions.
+        moments, and all the little memories that somehow become special.
       </p>
 
       <p>
@@ -349,49 +253,37 @@
       </p>
 
       <p>
-        When things become overwhelming, remember that you don't
-        need to have everything figured out immediately. Take your
-        time. Allow yourself to rest, grow, learn, and experience
-        life one day at a time.
+        Remember that you don't need to have everything figured out
+        immediately. Take your time. Allow yourself to rest, grow,
+        learn, and experience life one day at a time.
       </p>
 
       <p>
-        You deserve patience, kindness, and all the wonderful
-        things that life has yet to bring. I hope you never
-        underestimate how meaningful your presence can be.
+        You deserve patience, kindness, and all the wonderful things
+        that life has yet to bring.
       </p>
 
       <p>
         This little world, with its scattered toys, warm furniture,
-        and energetic little cat, was put together with care.
-        Every detail is a tiny way of sharing something good.
+        and adorable little Brimsley, was put together with care.
       </p>
 
-      <p>
-        So here's to softer days, happy surprises, meaningful
-        memories, peaceful nights, and countless little things
-        worth appreciating.
-      </p>
-
-      <p class="letter-signature">
+      <p class="signature">
         With lots of appreciation,<br>
         someone who wanted to make something special.
       </p>
 
     </article>
 
-    <div class="letter-bottom">
-      ✦ · ♡ · ✧ · ♡ · ✦
-    </div>
+    <p class="letter-decoration">✦ · ♡ · ✧ · ♡ · ✦</p>
 
     <button class="main-button return-button" id="backToRoom">
-      ← BACK TO THE LITTLE WORLD
+      ← BACK TO BRIMSLEY'S WORLD
     </button>
 
   </div>
 
 </main>
 
-<script src="script.js"></script>
 </body>
 </html>
